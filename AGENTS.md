@@ -37,3 +37,10 @@
 - [ ] 观察 AdSense 状态，不在观察期重复提交
 - [ ] 根据真实搜索词选择第二批内容，不批量放行旧模板页
 - [ ] 第二批优先考虑支付跟踪、发票编号和周期账单，但必须先完成独立重写
+
+## Rush Billing Search Opportunity - 2026-08-10
+- Refocused `tools/rush-invoice.html` on the observed `rush billing` query while preserving the existing canonical URL and public index surface.
+- Replaced the arbitrary 25/50/100-only selector with a documented percentage input and explicitly stated that no universal rush-fee percentage exists.
+- Added approver and rush-delivery evidence to the generated invoice, repaired complete plain-text copying, removed corrupted button labels, and added worked fee examples plus focused internal links.
+- Desktop and 390px browser tests verified a $1,000 base with a 35% fee produces a $350 surcharge and $1,350 total. Approval and delivery values appear in the result; no script errors or horizontal overflow were found.
+- Both release gates pass. Commit `0745836` is live, and the page, homepage card, and sitemap return HTTP 200. Hold the URL stable through 2026-08-24 unless a production defect appears.
