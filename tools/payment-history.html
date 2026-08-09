@@ -2,58 +2,16 @@
 <html lang="en">
 <head>
   <meta name="robots" content="index, follow">
-<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-TPVMTCEC3E">
-</script>
-<script>
-function generateInvoiceHTML(from_,to_,num_,date_,due_,linesHTML,sub,discAmt,taxAmt,total,notes,taxRate,extra){
-  const title=(document.querySelector('h1')||{textContent:'Invoice'}).textContent.replace(' Generator','').replace(' Tool','').replace(' Maker','');
-  return `<div style="font-family:'Helvetica Neue',Arial,sans-serif;max-width:680px;padding:40px;background:#fff;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,0.08)">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:32px;padding-bottom:24px;border-bottom:2px solid #0891b2">
-      <div>
-        <div style="font-size:26px;font-weight:800;color:#0891b2;letter-spacing:-0.5px">${title}</div>
-        <div style="font-size:13px;color:#64748b;margin-top:6px">Invoice #${num_}</div>
-        <div style="font-size:13px;color:#64748b">Date: ${date_}${due_?' &nbsp;|&nbsp; Due: '+due_:''}</div>
-      </div>
-      <div style="text-align:right;font-size:13px;color:#475569">
-        <div style="font-weight:700;color:#0f172a;margin-bottom:4px">From</div>
-        <div>${from_}</div>
-      </div>
-    </div>
-    <div style="background:#f0f9ff;border-left:3px solid #0891b2;padding:14px 18px;border-radius:0 8px 8px 0;margin-bottom:24px;font-size:13px">
-      <div style="font-weight:700;color:#0f172a;margin-bottom:4px">Bill To</div>
-      <div style="color:#475569">${to_}</div>
-      ${extra?'<div style="color:#64748b;margin-top:6px;font-size:12px">'+extra+'</div>':''}
-    </div>
-    <table style="width:100%;border-collapse:collapse;margin-bottom:24px;font-size:13px">
-      <thead><tr style="background:#0891b2">
-        <th style="color:#fff;padding:11px 14px;text-align:left;border-radius:6px 0 0 0">Description</th>
-        <th style="color:#fff;padding:11px 14px;text-align:right">Qty</th>
-        <th style="color:#fff;padding:11px 14px;text-align:right">Unit Price</th>
-        <th style="color:#fff;padding:11px 14px;text-align:right;border-radius:0 6px 0 0">Total</th>
-      </tr></thead>
-      <tbody>${linesHTML}</tbody>
-    </table>
-    <div style="display:flex;justify-content:flex-end">
-      <div style="min-width:240px;font-size:13px">
-        <div style="display:flex;justify-content:space-between;padding:6px 0;color:#475569"><span>Subtotal</span><strong>$${sub.toFixed(2)}</strong></div>
-        ${discAmt>0?'<div style="display:flex;justify-content:space-between;padding:6px 0;color:#dc2626"><span>Discount</span><strong>-$'+discAmt.toFixed(2)+'</strong></div>':''}
-        ${taxAmt>0?'<div style="display:flex;justify-content:space-between;padding:6px 0;color:#475569"><span>Tax ('+taxRate+'%)</span><strong>$'+taxAmt.toFixed(2)+'</strong></div>':''}
-        <div style="display:flex;justify-content:space-between;padding:10px 0;margin-top:6px;border-top:2px solid #0891b2;font-size:16px;font-weight:800;color:#0891b2"><span>Total Due</span><span>$${total.toFixed(2)}</span></div>
-      </div>
-    </div>
-    ${notes?'<div style="margin-top:20px;padding-top:16px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b"><strong style="color:#475569">Notes:</strong> '+notes+'</div>':''}
-  </div>`;
-}
-
-</script><script>  window.dataLayer = window.dataLayer || [];  function gtag(){dataLayer.push(arguments);}  gtag('js', new Date());  gtag('config', 'G-TPVMTCEC3E');</script>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-TPVMTCEC3E"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TPVMTCEC3E');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<title>Payment History Template: Track Paid & Pending Records</title>
-<meta name="description" content="Create a printable payment history with dates, references, methods, amounts and statuses. Use the free template online, then copy or save it as PDF.">
+<title>Free Payment History Template: PDF &amp; CSV | BillingFixPro</title>
+<meta name="description" content="Use this free payment history template to track dates, references, methods, amounts and statuses, then download CSV, copy text or save a printable PDF.">
 <link rel="canonical" href="https://billingfixpro.com/tools/payment-history.html">
-<meta property="og:title" content="Payment History Template: Track Paid & Pending Records">
-<meta property="og:description" content="Build a clear payment history online and export a client-ready record without signing up.">
+<meta property="og:title" content="Free Payment History Template: PDF &amp; CSV">
+<meta property="og:description" content="Build a payment history online and export a client-ready PDF, CSV or text record without signing up.">
 <meta property="og:url" content="https://billingfixpro.com/tools/payment-history.html">
 <meta property="og:type" content="website">
 <script type="application/ld+json">
@@ -62,12 +20,13 @@ function generateInvoiceHTML(from_,to_,num_,date_,due_,linesHTML,sub,discAmt,tax
   "@graph": [
     {
       "@type": "WebApplication",
-      "name": "Payment History Template",
+      "name": "Free Payment History Template",
       "url": "https://billingfixpro.com/tools/payment-history.html",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Any",
       "browserRequirements": "Requires JavaScript",
-      "description": "A browser-based template for recording payment dates, references, methods, amounts and statuses.",
+      "description": "A browser-based payment history template with PDF, CSV and text export for dates, references, methods, amounts and statuses.",
+      "dateModified": "2026-08-09",
       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
     },
     {
@@ -75,7 +34,7 @@ function generateInvoiceHTML(from_,to_,num_,date_,due_,linesHTML,sub,discAmt,tax
       "mainEntity": [
         {"@type": "Question", "name": "What should a payment history include?", "acceptedAnswer": {"@type": "Answer", "text": "Include the payment date, description, reference number, payment method, amount and current status for every record."}},
         {"@type": "Question", "name": "What is the difference between paid and pending totals?", "acceptedAnswer": {"@type": "Answer", "text": "Paid totals include completed payments. Pending totals include records marked Pending or Partial so they remain visible for follow-up."}},
-        {"@type": "Question", "name": "Can I save the payment history as a PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Generate the payment history, choose Print / Save PDF, and select your browser's PDF destination."}},
+        {"@type": "Question", "name": "Can I download the payment history as PDF or CSV?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Generate and print the formatted record as a PDF, or download the entered rows as a CSV file for a spreadsheet."}},
         {"@type": "Question", "name": "Does BillingFixPro store the payment information?", "acceptedAnswer": {"@type": "Answer", "text": "No. The document is assembled in the browser and the form data is not sent to BillingFixPro."}}
       ]
     }
@@ -138,6 +97,7 @@ main{max-width:860px;margin:0 auto;padding:24px 20px 60px;width:100%;flex:1}
 .btn-secondary{padding:10px 16px;background:#fff;color:var(--primary);border:1.5px solid var(--primary);border-radius:var(--radius-sm);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 .btn-secondary:hover{background:var(--primary-light)}
 .privacy-note{font-size:12px;color:var(--text3)}
+.review-line{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin-top:10px;color:var(--text3);font-size:12px}.review-line a{color:var(--primary);text-decoration:underline}.output-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.output-strip div{padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg2);font-size:12px;color:var(--text2)}.output-strip strong{display:block;color:var(--text);font-size:13px}.btn-dl-csv{background:#047857;color:#fff}.btn-dl-csv:hover{background:#065f46}
 .related-section{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow);margin-bottom:24px}
 .related-section h2{font-size:1rem;font-weight:700;margin-bottom:16px}
 .related-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
@@ -153,7 +113,7 @@ footer{background:var(--text);color:#94a3b8;padding:28px 20px}
 .footer-links a{color:#94a3b8;font-size:13px;transition:color .15s}
 .footer-links a:hover{color:#fff}
 .footer-copy{font-size:13px;width:100%}
-@media(max-width:640px){.header-inner{padding:0 12px;gap:10px}.site-nav{gap:2px}.site-nav .nav-link{font-size:13px;padding:6px 8px}.site-nav .nav-link-outline{padding:6px 10px}.form-grid,.quality-grid{grid-template-columns:1fr}.related-grid{grid-template-columns:1fr}.tool-hero h1{font-size:1.5rem}.form-card,.preview-card,.seo-section,.faq-section,.related-section{padding:22px}}
+@media(max-width:640px){.header-inner{padding:0 12px;gap:10px}.site-nav{gap:2px}.site-nav .nav-link{font-size:13px;padding:6px 8px}.site-nav .nav-link-outline{padding:6px 10px}.form-grid,.quality-grid,.output-strip{grid-template-columns:1fr}.related-grid{grid-template-columns:1fr}.tool-hero h1{font-size:1.5rem}.form-card,.preview-card,.seo-section,.faq-section,.related-section{padding:22px}}
 .faq-section{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow);margin-bottom:24px}.faq-section h2{font-size:1.1rem;font-weight:700;margin-bottom:20px}.faq-item{border-bottom:1px solid var(--border);padding:16px 0}.faq-item:last-child{border-bottom:none;padding-bottom:0}.faq-item h3{font-size:14px;font-weight:700;color:var(--text);margin-bottom:8px}.faq-item p{font-size:14px;color:var(--text2);line-height:1.7}
 @media print{header,footer,.ad-slot,.ad-top,.ad-middle,.ad-bottom,.form-card,.tool-hero,.breadcrumb,.seo-section,.faq-section,.related-section,.affiliate-section,.download-row,#btt{display:none!important}body{background:#fff!important}main{padding:0!important}#output{display:block!important;box-shadow:none!important;border:none!important;padding:0!important}}</style>
 </head>
@@ -171,8 +131,10 @@ footer{background:var(--text);color:#94a3b8;padding:28px 20px}
 <div class="breadcrumb"><a href="/">Home</a><span>&rsaquo;</span><a href="/">Tools</a><span>&rsaquo;</span>Payment History Template</div>
 <main>
   <div class="tool-hero">
-    <h1>Payment History Template</h1>
-    <p>Create a clean record of paid, pending, partial, overdue and refunded transactions. Add references and payment methods, review the totals, then copy or save the finished history as a PDF.</p>
+    <h1>Free Payment History Template</h1>
+    <p>Track paid, pending, partial, overdue and refunded transactions in one browser-based record. Add references and payment methods, review the totals, then download CSV, copy text or save a printable PDF.</p>
+    <div class="review-line"><span>Updated August 9, 2026</span><span>No signup required</span><a href="/editorial-policy.html">Editorial policy</a></div>
+    <div class="output-strip"><div><strong>PDF</strong>Formatted client record</div><div><strong>CSV</strong>Spreadsheet-ready rows</div><div><strong>Text</strong>Email or case-note copy</div></div>
   </div>
 
 <div class="form-card">
@@ -212,6 +174,7 @@ footer{background:var(--text);color:#94a3b8;padding:28px 20px}
   <div class="helper-actions">
     <button type="button" class="btn-primary" onclick="generateDoc()" style="margin-top:0">Generate Payment History</button>
     <button type="button" class="btn-secondary" onclick="loadExample()">Load Example</button>
+    <button type="button" class="btn-secondary" onclick="downloadCSV()">Download CSV</button>
     <span class="privacy-note">Entries stay in this browser and are not saved by BillingFixPro.</span>
   </div>
 </div>
@@ -220,6 +183,7 @@ footer{background:var(--text);color:#94a3b8;padding:28px 20px}
   <div id="preview"></div><pre id="preview-txt" style="display:none"></pre>
   <div class="download-row">
     <button id="copyBtn" class="btn-dl btn-dl-doc" onclick="copyText()">Copy Text</button>
+    <button class="btn-dl btn-dl-csv" onclick="downloadCSV()">Download CSV</button>
     <button class="btn-dl btn-dl-pdf" onclick="printDoc()">Print / Save PDF</button>
   </div>
 </div>
@@ -259,8 +223,8 @@ footer{background:var(--text);color:#94a3b8;padding:28px 20px}
     <p>Paid totals include completed payments. Pending totals include records marked Pending or Partial so they remain visible for follow-up. Overdue and refunded entries remain listed but are not added to either summary.</p>
   </div>
   <div class="faq-item">
-    <h3>Can I save the payment history as a PDF?</h3>
-    <p>Yes. Generate the payment history, choose Print / Save PDF, and select your browser's PDF destination. You can also copy a plain-text version for a spreadsheet, email or case note.</p>
+    <h3>Can I download the payment history as PDF or CSV?</h3>
+    <p>Yes. Generate the formatted history and choose Print / Save PDF, or download the entered rows as a CSV file for Excel, Google Sheets or another spreadsheet. You can also copy a plain-text version for email or a case note.</p>
   </div>
   <div class="faq-item">
     <h3>Does BillingFixPro store the payment information?</h3>
@@ -410,6 +374,25 @@ function copyText(){
     setTimeout(function(){btn.textContent=orig;btn.style.background='';},2000);}
     track('payment_history_copy');
   });
+}
+
+function csvCell(value){
+  var text=String(value == null ? '' : value).replace(/\r?\n/g,' ');
+  if(/^[=+\-@]/.test(text))text="'"+text;
+  return '"'+text.replace(/"/g,'""')+'"';
+}
+
+function downloadCSV(){
+  var rows=[['Date','Description','Reference','Method','Amount','Status']];
+  document.querySelectorAll('#lineItems tr').forEach(function(tr){
+    var inputs=tr.querySelectorAll('input');var selects=tr.querySelectorAll('select');
+    if(inputs.length<3)return;
+    rows.push([inputs[0].value,inputs[1].value,inputs[2].value,selects[0].value,(parseFloat(tr.querySelector('input[type=number]').value)||0).toFixed(2),selects[1].value]);
+  });
+  var csv='\uFEFF'+rows.map(function(row){return row.map(csvCell).join(',');}).join('\r\n');
+  var blob=new Blob([csv],{type:'text/csv;charset=utf-8'});var link=document.createElement('a');
+  var account=(document.getElementById('invNum').value||'payment-history').replace(/[^a-z0-9_-]+/gi,'-').replace(/^-|-$/g,'');
+  link.href=URL.createObjectURL(blob);link.download='payment-history-'+(account||'records')+'.csv';document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(link.href);track('payment_history_csv_download');
 }
 
 function loadExample(){
