@@ -49,17 +49,18 @@ function generateInvoiceHTML(from_,to_,num_,date_,due_,linesHTML,sub,discAmt,tax
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<title>Rush Invoice Template & Rush Fee Calculator | BillingFixPro</title>
-<meta name="description" content="Calculate a 25%, 50%, or 100% rush fee, add it to an itemized invoice, and print or save the finished rush invoice as a PDF. No signup required.">
+<title>Rush Billing Invoice Template & Fee Calculator | BillingFixPro</title>
+<meta name="description" content="Create a rush billing invoice, calculate an agreed expedited-service fee, record approval and delivery timing, then print or save the itemized invoice as a PDF.">
 <link rel="canonical" href="https://billingfixpro.com/tools/rush-invoice.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Rush Invoice Template & Rush Fee Calculator">
-<meta property="og:description" content="Calculate a rush fee, add it to an itemized invoice, and print or save the finished document as a PDF.">
+<meta property="og:title" content="Rush Billing Invoice Template & Fee Calculator">
+<meta property="og:description" content="Calculate an agreed rush fee and document approval, delivery timing, line items, tax, discounts and payment terms.">
 <meta property="og:url" content="https://billingfixpro.com/tools/rush-invoice.html">
 <meta property="og:image" content="https://billingfixpro.com/logo.svg">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Rush Invoice Template & Rush Fee Calculator">
-<meta name="twitter:description" content="Build an itemized rush invoice with a clear expedited-service fee.">
+<meta name="twitter:title" content="Rush Billing Invoice Template & Fee Calculator">
+<meta name="twitter:description" content="Build an itemized rush billing invoice with an agreed expedited-service fee and approval record.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Rush Billing Invoice Template and Fee Calculator","url":"https://billingfixpro.com/tools/rush-invoice.html","description":"Create an itemized rush billing invoice with an agreed expedited-service fee, approval record, delivery timing, tax, discounts and payment terms.","applicationCategory":"BusinessApplication","operatingSystem":"Any modern web browser","isAccessibleForFree":true,"dateModified":"2026-08-10","publisher":{"@type":"Organization","name":"BillingFixPro","url":"https://billingfixpro.com/"}}</script>
 <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--primary:#0891b2;--primary-dark:#0e7490;--primary-light:#ecfeff;--primary-dim:rgba(8,145,178,.08);--bg:#f8fafc;--bg2:#fff;--text:#1e293b;--text2:#475569;--text3:#94a3b8;--border:#e2e8f0;--radius:12px;--radius-sm:8px;--shadow:0 1px 3px rgba(0,0,0,.08),0 1px 6px rgba(0,0,0,.04)}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
@@ -122,8 +123,9 @@ footer{background:var(--text);color:#94a3b8;padding:28px 20px}
 .footer-links a{color:#94a3b8;font-size:13px;transition:color .15s}
 .footer-links a:hover{color:#fff}
 .footer-copy{font-size:13px;width:100%}
-@media(max-width:640px){.form-grid{grid-template-columns:1fr}.related-grid{grid-template-columns:1fr}.tool-hero h1{font-size:1.5rem}}
+@media(max-width:640px){.form-grid{grid-template-columns:1fr}.related-grid,.example-grid{grid-template-columns:1fr}.tool-hero h1{font-size:1.5rem}}
 .faq-section{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow);margin-bottom:24px}.faq-section h2{font-size:1.1rem;font-weight:700;margin-bottom:20px}.faq-item{border-bottom:1px solid var(--border);padding:16px 0}.faq-item:last-child{border-bottom:none;padding-bottom:0}.faq-item h3{font-size:14px;font-weight:700;color:var(--text);margin-bottom:8px}.faq-item p{font-size:14px;color:var(--text2);line-height:1.7}
+.review-meta{margin:-14px 0 20px;color:var(--text3);font-size:13px}.direct-answer{border-left:4px solid var(--primary)}.field-help{font-size:12px;color:var(--text3);line-height:1.5}.example-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}.example-card{padding:16px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg)}.example-card strong,.example-card span{display:block}.example-card strong{color:var(--primary);font-size:1.1rem}.example-card span{margin-top:4px;color:var(--text2);font-size:13px}
 @media print{header,footer,.ad-slot,.ad-top,.ad-middle,.ad-bottom,.form-card,.tool-hero,.breadcrumb,.seo-section,.faq-section,.related-section,.affiliate-section,.download-row,#btt{display:none!important}body{background:#fff!important}main{padding:0!important}#output{display:block!important;box-shadow:none!important;border:none!important;padding:0!important}}</style>
 <link rel="stylesheet" href="/assets/css/tool-modules.css"></head>
 <body>
@@ -137,12 +139,14 @@ footer{background:var(--text);color:#94a3b8;padding:28px 20px}
   </div>
 </header>
 
-<div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/">Tools</a><span>/</span>Rush Fee Invoice Template</div>
+<div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/">Tools</a><span>/</span>Rush Billing Invoice Template</div>
 <main>
   <div class="tool-hero">
-    <h1>Rush Fee Invoice Template</h1>
-    <p>Calculate a rush surcharge, add it as a separate invoice line, and print or save the finished invoice as a PDF. No signup required.</p>
+    <h1>Rush Billing Invoice Template and Fee Calculator</h1>
+    <p>Create an itemized invoice for expedited work, calculate the rush charge you agreed with the client, record who approved it and when delivery is due, then print or save the result as a PDF.</p>
   </div>
+  <p class="review-meta"><strong>Reviewed:</strong> August 10, 2026 by the BillingFixPro Editorial Team</p>
+  <section class="seo-section direct-answer"><h2>What is rush billing?</h2><p>Rush billing is the invoicing workflow for work delivered or processed faster than the normal schedule. The invoice should separate the ordinary project charge from any expedited-service fee and preserve the client's written approval, promised delivery time, payment terms and payment route.</p><p>There is no universal rush-fee percentage. Use only a fee and deadline supported by your agreement or written client approval. This browser tool performs arithmetic and formats a record; it does not decide whether a fee is enforceable, taxable or appropriate.</p></section>
 
 <div class="form-card">
   <h2>Invoice Details</h2>
@@ -170,10 +174,12 @@ footer{background:var(--text);color:#94a3b8;padding:28px 20px}
     <div style="font-size:16px;font-weight:800;color:var(--primary)">Total Due: <strong id="totalAmt">$0.00</strong></div>
   </div>
 <div class="field full" style="margin-top:16px"><label for="notes">Notes / Payment Terms</label><textarea id="notes" placeholder="Payment due within 30 days. Thank you for your business."></textarea></div>
-<div class="field"><label for="stdRate">Standard Project Rate ($)</label><input id="stdRate" type="number" value="0" min="0" step="10" oninput="calcRush()"></div><div class="field"><label for="rushPct">Rush Fee (%)</label><select id="rushPct" oninput="calcRush()"><option value="25">25% Rush Fee</option><option value="50">50% Rush Fee</option><option value="100">100% (Double Time)</option></select></div><div class="field"><label>Calculated Rush Fee</label><div id="rushFeeDisplay" style="padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);font-weight:700">$0.00</div></div><div class="field"><label for="rushDue">Rush Delivery By</label><input id="rushDue" type="datetime-local"></div>
+<div class="field"><label for="stdRate">Standard Project Rate ($)</label><input id="stdRate" type="number" value="0" min="0" step="0.01" oninput="calcRush()"><span class="field-help">Used to calculate the surcharge; add the standard work separately as a line item.</span></div><div class="field"><label for="rushPct">Agreed Rush Fee (%)</label><input id="rushPct" type="number" value="25" min="0" max="500" step="1" oninput="calcRush()"><span class="field-help">Enter the percentage documented in the agreement or client approval.</span></div><div class="field"><label>Calculated Rush Fee</label><div id="rushFeeDisplay" style="padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);font-weight:700">$0.00</div></div><div class="field"><label for="rushDue">Rush Delivery By</label><input id="rushDue" type="datetime-local"></div><div class="field full"><label for="rushApproval">Rush Fee Approved By</label><input id="rushApproval" type="text" placeholder="Client name, approver, email reference, or change-order number"><span class="field-help">Keep the underlying written approval with the invoice; do not enter confidential credentials or payment data.</span></div>
   <button type="button" onclick="applyRushFee()" style="margin:0 0 14px;padding:9px 16px;background:var(--primary-light);color:var(--primary);border:1.5px solid var(--primary);border-radius:var(--radius-sm);font-weight:700;cursor:pointer">Add Rush Fee as Line Item</button>
   <button class="btn-primary" onclick="generateInvoice()">Generate Invoice</button>
 </div>
+
+<section class="seo-section"><h2>Rush fee calculation examples</h2><p>The formula is <strong>standard project rate × agreed rush percentage = rush fee</strong>. Add the standard charge and rush fee as separate invoice lines so the client can see what changed.</p><div class="example-grid"><div class="example-card"><strong>$125 rush fee</strong><span>$500 base × 25%; $625 before tax or discounts.</span></div><div class="example-card"><strong>$500 rush fee</strong><span>$1,000 base × 50%; $1,500 before tax or discounts.</span></div><div class="example-card"><strong>$750 rush fee</strong><span>$750 base × 100%; $1,500 before tax or discounts.</span></div></div><p>Examples illustrate arithmetic only. Contract terms, taxes and local requirements can change what belongs on an actual invoice.</p></section>
 <div id="output" class="preview-card" style="display:none">
   <h2>Invoice Preview</h2>
   <div id="preview"></div><pre id="preview-txt" style="display:none"></pre>
@@ -209,20 +215,13 @@ footer{background:var(--text);color:#94a3b8;padding:28px 20px}
     <p>A: The tool processes the fields locally in your browser and does not intentionally send invoice data to BillingFixPro. Your browser, installed extensions, device settings, and any content you print or save remain outside this tool's control.</p>
   </div>
 </div>
-  <div class="related-section">
-    <h2>Related Tools</h2>
-    <div class="related-grid"><a href="/tools/invoice-generator.html" class="related-card"><div class="related-card-name">Free Invoice Generator</div><div class="related-card-desc">Free online tool</div></a>
-
-
-
-</div>
-  </div>
 <div class="related-section">
-  <h2>More Tools You May Like</h2>
+  <h2>Continue the billing workflow</h2>
   <div class="related-grid">
-<a href="/tools/invoice-generator.html" class="related-card"><div class="related-card-name">Invoice Generator</div><div class="related-card-desc">Free online tool</div></a>
-
-<a href="/tools/receipt-generator.html" class="related-card"><div class="related-card-name">Receipt Generator</div><div class="related-card-desc">Free online tool</div></a>
+<a href="/tools/invoice-generator.html" class="related-card"><div class="related-card-name">Standard Invoice Generator</div><div class="related-card-desc">Create a normal invoice when no expedited fee applies.</div></a>
+<a href="/tools/payment-history.html" class="related-card"><div class="related-card-name">Payment History Template</div><div class="related-card-desc">Track what was invoiced, paid, pending and reconciled.</div></a>
+<a href="/blog/partial-payment-invoices.html" class="related-card"><div class="related-card-name">Partial Payment Invoice Guide</div><div class="related-card-desc">Document deposits, milestones and remaining balances.</div></a>
+<a href="/tools/receipt-generator.html" class="related-card"><div class="related-card-name">Receipt Generator</div><div class="related-card-desc">Record payment after the rush invoice is settled.</div></a>
   </div>
 </div>
 <!-- AFFILIATE_SECTION_START -->
@@ -296,7 +295,7 @@ function addRow(description='',qty=1,rate=0){
 <td><input type="number" aria-label="Line item quantity" value="${qty}" min="0" oninput="calcTotals()" style="width:60px;padding:6px;border:1px solid #e2e8f0;border-radius:6px;font-size:13px"></td>
 <td><input type="number" aria-label="Line item unit price" value="${rate}" min="0" step="0.01" oninput="calcTotals()" style="width:90px;padding:6px;border:1px solid #e2e8f0;border-radius:6px;font-size:13px"></td>
     <td id="rt" style="text-align:right;padding:6px;font-size:13px">$0.00</td>
-    <td><button onclick="this.closest('tr').remove();calcTotals()" style="background:#fee2e2;color:#dc2626;border:none;border-radius:4px;padding:4px 8px;cursor:pointer">?</button></td>`;
+    <td><button aria-label="Remove line item" onclick="this.closest('tr').remove();calcTotals()" style="background:#fee2e2;color:#dc2626;border:none;border-radius:4px;padding:4px 8px;cursor:pointer">&times;</button></td>`;
   tb.appendChild(tr);calcTotals();return tr;
 }
 function calcTotals(){
@@ -345,7 +344,7 @@ function printDoc(){
 function copyText(){
   navigator.clipboard.writeText(document.getElementById('preview-txt')?.textContent||document.getElementById('preview')?.innerText||'').then(()=>{
     const btn=document.getElementById('copyBtn');
-    if(btn){const orig=btn.textContent;btn.textContent='? Copied!';btn.style.background='#059669';
+    if(btn){const orig=btn.textContent;btn.textContent='Copied';btn.style.background='#059669';
     setTimeout(()=>{btn.textContent=orig;btn.style.background='';},2000);}
   });
 }
@@ -368,17 +367,22 @@ function generateDoc(){
   const extra=(()=>{
     const ids=['channel','clientAcct','company','servicePeriod','engType','project','period','histPeriod','propertyType','leaseType','eventType','mediaType','agencyName'];
     const vals=ids.map(i=>document.getElementById(i)?.value||'').filter(Boolean);
-    return vals.join('  ');
+    const rushDue=document.getElementById('rushDue')?.value||'';
+    const rushApproval=document.getElementById('rushApproval')?.value||'';
+    if(rushDue) vals.push('Rush delivery: '+rushDue.replace('T',' '));
+    if(rushApproval) vals.push('Rush approval: '+rushApproval);
+    return vals.join(' | ');
   })();
   let sub=0,linesHTML='',linesTxt='';
   document.querySelectorAll('#lineItems tr').forEach(tr=>{
     const inputs=tr.querySelectorAll('input');if(inputs.length<3)return;
-    const d=esc(inputs[0].value||'Service');
+    const rawDescription=inputs[0].value||'Service';
+    const d=esc(rawDescription);
     const q=parseFloat(inputs[1].value)||0;
     const r=parseFloat(inputs[2].value)||0;
     const tot=q*r;sub+=tot;
     linesHTML+=`<tr style="border-bottom:1px solid #f1f5f9"><td style="padding:10px 14px">${d}</td><td style="padding:10px 14px;text-align:right">${q}</td><td style="padding:10px 14px;text-align:right">$${r.toFixed(2)}</td><td style="padding:10px 14px;text-align:right;font-weight:600">$${tot.toFixed(2)}</td></tr>`;
-    linesTxt+=`  ${d}  x${q}  $${r.toFixed(2)}  $${tot.toFixed(2)}
+    linesTxt+=`  ${rawDescription}  x${q}  $${r.toFixed(2)}  $${tot.toFixed(2)}
 `;
   });
   const discPct=(parseFloat(document.getElementById('discount')?.value)||0)/100;
@@ -386,7 +390,7 @@ function generateDoc(){
   const taxAmt=(sub-discAmt)*(taxRate/100);
   const total=sub-discAmt+taxAmt;
   document.getElementById('preview').innerHTML=generateInvoiceHTML(esc(from_),esc(to_),esc(num_),esc(date_),esc(due_),linesHTML,sub,discAmt,taxAmt,total,esc(notes),taxRate,esc(extra));
-  document.getElementById('preview-txt').textContent=linesTxt;
+  document.getElementById('preview-txt').textContent=`RUSH BILLING INVOICE ${num_}\nFrom: ${from_}\nBill to: ${to_}\nDate: ${date_}${due_?'\nDue: '+due_:''}${extra?'\n'+extra:''}\n\nLINE ITEMS\n${linesTxt}\nSubtotal: $${sub.toFixed(2)}\nDiscount: -$${discAmt.toFixed(2)}\nTax: $${taxAmt.toFixed(2)}\nTotal due: $${total.toFixed(2)}${notes?'\n\nNotes: '+notes:''}`;
   document.getElementById('output').style.display='block';
   document.getElementById('output').scrollIntoView({behavior:'smooth'});
   if(typeof gtag==='function')gtag('event','document_generated',{document_type:'rush_invoice',rush_fee_percentage:parseFloat(document.getElementById('rushPct')?.value)||0});
