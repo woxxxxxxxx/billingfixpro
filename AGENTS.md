@@ -1,5 +1,12 @@
 # BillingFixPro
 
+## Maintenance Verification - 2026-08-30
+- BPO tool revision `6013dc6` is live: complete text export, input/ceiling/date validation, stale-output invalidation, clipboard fallback and mobile layout fixes.
+- Dedicated behavior is in `assets/js/bpo-workflow.js`; do not restore the unused legacy BPO validation block or overwrite with a generic invoice script.
+- Run `node C:\Users\Administrator\pm-worker\verify-bpo-workflow.js --live --label=after-live` for real browser QA. All 25 checks passed and production HTML/script hashes matched locally.
+- Maintain this URL through 2026-09-13 except verified defects. This is a maintenance correction, not proof of ranking impact or AdSense readiness.
+- System-query intent fit, release-ledger capability and broad FAQ claims remain pending editorial review. Evidence: `C:\Users\Administrator\pm-worker\outputs\seo-evidence-2026-08-30\optimization-report.md`.
+
 ## 基础信息
 - 域名：billingfixpro.com
 - 主题：发票、收款、付款跟踪与小企业账单流程
