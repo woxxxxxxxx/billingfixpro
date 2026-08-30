@@ -6,13 +6,13 @@
 </script>
 <script>
 function generateInvoiceHTML(from_,to_,num_,date_,due_,linesHTML,sub,discAmt,taxAmt,total,notes,taxRate,extra){
-  const title=(document.querySelector('h1')||{textContent:'Invoice'}).textContent.replace(' Generator','').replace(' Tool','').replace(' Maker','');
+  const title='Blanket Purchase Order';
   const isPO=title.toLowerCase().includes('purchase order');
-  const numberLabel=isPO?'BPO #':'Invoice #';
+  const numberLabel=isPO?'BPO # ':'Invoice # ';
   const fromLabel=isPO?'Purchaser':'From';
   const toLabel=isPO?'Vendor':'Bill To';
   const totalLabel=isPO?'Order Total':'Total Due';
-  return `<div style="font-family:'Helvetica Neue',Arial,sans-serif;max-width:680px;padding:40px;background:#fff;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,0.08)">
+  return `<div class="bpo-document" style="font-family:'Helvetica Neue',Arial,sans-serif;max-width:680px;padding:40px;background:#fff;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,0.08)">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:32px;padding-bottom:24px;border-bottom:2px solid #0891b2">
       <div>
         <div style="font-size:26px;font-weight:800;color:#0891b2;letter-spacing:-0.5px">${title}</div>
@@ -130,53 +130,40 @@ footer{background:var(--text);color:#94a3b8;padding:28px 20px}
 @media(max-width:640px){.form-grid{grid-template-columns:1fr}.related-grid{grid-template-columns:1fr}.tool-hero h1{font-size:1.5rem}}
 .faq-section{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow);margin-bottom:24px}.faq-section h2{font-size:1.1rem;font-weight:700;margin-bottom:20px}.faq-item{border-bottom:1px solid var(--border);padding:16px 0}.faq-item:last-child{border-bottom:none;padding-bottom:0}.faq-item h3{font-size:14px;font-weight:700;color:var(--text);margin-bottom:8px}.faq-item p{font-size:14px;color:var(--text2);line-height:1.7}
 @media print{header,footer,.ad-slot,.ad-top,.ad-middle,.ad-bottom,.form-card,.tool-hero,.breadcrumb,.seo-section,.faq-section,.related-section,.affiliate-section,.download-row,#btt{display:none!important}body{background:#fff!important}main{padding:0!important}#output{display:block!important;box-shadow:none!important;border:none!important;padding:0!important}}</style>
-<link rel="stylesheet" href="/assets/css/tool-modules.css"><!-- DIFFERENTIATED-LOGIC-BEGIN -->
-<script>
-// === Blanket Purchase Order (domain-specific billing logic) ===
-window.blanketPO_CONFIG = {
-  documentType: "Blanket Purchase Order",
-  defaultTerms: "Net 45",
-  surchargePct: 0,
-  currency: "USD",
-  requiredFields: ["vendor","contractCap","releaseSchedule","commodities"]
-};
-window.blanketPO_validate = function (doc) {
-  doc = doc || {};
-  var missing = window.blanketPO_CONFIG.requiredFields.filter(function (f) { return !doc[f]; });
-  return { ok: missing.length === 0, missing: missing, documentType: window.blanketPO_CONFIG.documentType };
-};
-window.blanketPO_computeTotal = function (lines, taxPct, discountPct) {
-  if (!Array.isArray(lines)) lines = [];
-  taxPct = +taxPct || 0;
-  discountPct = +discountPct || 0;
-  var sub = 0;
-  for (var i = 0; i < lines.length; i++) {
-    var q = +lines[i].qty || 0, p = +lines[i].price || 0;
-    sub += q * p;
-  }
-  var afterDisc = sub * (1 - discountPct / 100);
-  var surcharge = afterDisc * (window.blanketPO_CONFIG.surchargePct / 100);
-  var tax = (afterDisc + surcharge) * taxPct / 100;
-  var total = afterDisc + surcharge + tax;
-  return {
-    subtotal: +sub.toFixed(2),
-    discount: +(sub * discountPct / 100).toFixed(2),
-    surcharge: +surcharge.toFixed(2),
-    tax: +tax.toFixed(2),
-    grandTotal: +total.toFixed(2),
-    documentLabel: window.blanketPO_CONFIG.documentType
-  };
-};
-window.blanketPO_formatNumber = function (seq, prefix) {
-  prefix = prefix || "BLA";
-  var year = new Date().getFullYear();
-  return prefix + '-' + year + '-' + String(+seq || 1).padStart(5, '0');
-};
-window.blanketPO_describe = function () {
-  return "Specialized Blanket Purchase Order workflow with Net 45 default terms and 0% domain surcharge.";
-};
-</script>
-<!-- DIFFERENTIATED-LOGIC-END -->
+<link rel="stylesheet" href="/assets/css/tool-modules.css">
+<style>
+.bpo-document{width:100%;box-shadow:none!important;border-radius:0!important;padding:20px!important;overflow-wrap:anywhere}
+.bpo-document>div:first-child{gap:20px;flex-wrap:wrap}
+.bpo-document>div:first-child>div{min-width:0;flex:1 1 180px}
+.bpo-document table{table-layout:fixed}
+.bpo-document th,.bpo-document td{padding:10px 6px!important;vertical-align:top;overflow-wrap:anywhere}
+.bpo-document th:first-child{width:40%}
+.bpo-document td:not(:first-child){text-align:right}
+.bpo-document>div:last-child{white-space:pre-wrap}
+#copyFallback{width:100%;min-height:240px;padding:12px;font:14px/1.5 monospace}
+#formError{color:#b91c1c;font-weight:600;margin-top:12px}
+#copyStatus{margin-top:12px}
+#output{scroll-margin-top:80px}
+#lineItems input{width:100%;min-width:0;padding:8px;border:1px solid #cbd5e1;border-radius:4px;font-size:14px;font-family:inherit}
+#lineItems td{padding:6px}
+.remove-item{width:32px;height:32px;background:#fee2e2;color:#991b1b;border:0;border-radius:4px;font-size:22px;cursor:pointer}
+.field{min-width:0}.field input{min-width:0;max-width:100%}
+.tool-hero h1,.logo,.bpo-document *{letter-spacing:0!important}
+@media screen and (max-width:560px){
+.header-inner{height:auto;min-height:60px;flex-wrap:wrap;gap:8px;padding:12px}
+.logo img{max-width:180px;height:auto}.site-nav{flex-wrap:wrap}
+.form-card,.preview-card{padding:16px}.form-grid{grid-template-columns:minmax(0,1fr)}
+.form-card>table thead{display:none}
+#lineItems{display:block}
+#lineItems tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:12px 0;border-bottom:1px solid #e2e8f0}
+#lineItems td{min-width:0;padding:0}
+#lineItems td:first-child{grid-column:1/-1}
+#lineItems td[data-label]::before{content:attr(data-label);display:block;font-size:12px;color:#475569;margin-bottom:4px}
+#lineItems td:last-child{justify-self:end}
+.bpo-document{padding:0!important}.bpo-document th,.bpo-document td{font-size:12px}
+}
+@media print{#copyFallback,#copyStatus,#formError{display:none!important}.bpo-document{padding:0!important}.bpo-document tr{break-inside:avoid}}
+</style>
 </head>
 <body>
 <header>
@@ -189,7 +176,7 @@ window.blanketPO_describe = function () {
   </div>
 </header>
 
-<div class="breadcrumb"><a href="/">Home</a><span>?</span><a href="/">Tools</a><span>?</span>Blanket Purchase Order Template</div>
+<div class="breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/">Tools</a><span aria-hidden="true">/</span>Blanket Purchase Order Template</div>
 <main>
   <div class="tool-hero">
     <h1>Blanket Purchase Order Template</h1>
@@ -204,8 +191,8 @@ window.blanketPO_describe = function () {
 <div class="field"><label for="invNum">BPO Number</label><input id="invNum" type="text" placeholder="BPO-2026-001" value="BPO-2026-001"></div>
 <div class="field"><label for="invDate">Effective Date</label><input id="invDate" type="date"></div>
 <div class="field"><label for="dueDate">Expiration Date</label><input id="dueDate" type="date"></div>
-<div class="field"><label for="taxRate">Tax Rate (%)</label><input id="taxRate" type="number" value="0" step="0.1" oninput="calcTotals()"></div>
-<div class="field"><label for="discount">Discount (%)</label><input id="discount" type="number" value="0" step="0.1" oninput="calcTotals()"></div>
+<div class="field"><label for="taxRate">Tax Rate (%)</label><input id="taxRate" type="number" value="0" min="0" max="100" step="0.01" oninput="calcTotals()"></div>
+<div class="field"><label for="discount">Discount (%)</label><input id="discount" type="number" value="0" min="0" max="100" step="0.01" oninput="calcTotals()"></div>
   </div>
 </div>
 <div class="form-card">
@@ -222,7 +209,8 @@ window.blanketPO_describe = function () {
     <div style="font-size:16px;font-weight:800;color:var(--primary)">Estimated Order Total: <strong id="totalAmt">$0.00</strong></div>
   </div>
 <div class="field full" style="margin-top:16px"><label for="notes">Release, Delivery, Invoice Matching, and Payment Terms</label><textarea id="notes" placeholder="Only authorized releases apply. Reference the BPO number on invoices. State delivery location, payment terms, and approval contacts."></textarea></div>
-<div class="field"><label for="contractPeriod">Contract Period</label><input id="contractPeriod" type="text" placeholder="January 1-December 31, 2026"></div><div class="field"><label for="maxVal">Maximum BPO Value ($)</label><input id="maxVal" type="number" value="50000" step="1000" min="0"></div>
+<div class="field"><label for="contractPeriod">Contract Period</label><input id="contractPeriod" type="text" placeholder="January 1-December 31, 2026"></div><div class="field"><label for="maxVal">Maximum BPO Value ($)</label><input id="maxVal" type="number" value="50000" step="0.01" min="0.01"></div>
+  <p id="formError" role="alert" tabindex="-1"></p>
   <button class="btn-primary" onclick="generateInvoice()">Generate Blanket Purchase Order</button>
 </div>
 <div id="output" class="preview-card" style="display:none">
@@ -232,9 +220,9 @@ window.blanketPO_describe = function () {
     <button id="copyBtn" class="btn-dl btn-dl-doc" onclick="copyText()">Copy Text</button>
     <button class="btn-dl btn-dl-pdf" onclick="printDoc()">Print / Save PDF</button>
   </div>
+  <p id="copyStatus" role="status"></p>
+  <textarea id="copyFallback" aria-label="Complete purchase order text" readonly hidden></textarea>
 </div>
-
-
 
 <section class="seo-section" data-block="RETAINED_TOOL_DIFFERENTIATOR"><h2>Control repeated releases under a blanket order</h2><p>A blanket purchase order sets a period and ceiling; it does not authorize unlimited purchases. Record who may issue releases, which categories are covered, the maximum value, and when the supplier must stop accepting new requests.</p><p>Maintain a release log with the date, requester, amount, remaining ceiling, delivery evidence, and matched invoice. Review the balance before every release. Renew or amend the blanket order explicitly instead of continuing after the term or value limit has expired.</p><p>Separate the blanket authorization from each release. Suppliers need the blanket number and release reference on every invoice so accounts payable can match the charge without consuming the ceiling twice. Returns and credits should restore the available balance only after they are confirmed.</p><p>Review usage before renewal. Compare committed value, received value, invoiced value, and remaining exposure; then decide whether the supplier, categories, limits, and approvers still fit the next period. Do not copy the prior ceiling forward without evidence.</p></section>
 <div class="faq-section">
@@ -338,92 +326,6 @@ window.blanketPO_describe = function () {
     <div class="footer-copy">&copy; 2025 BillingFixPro. All rights reserved.</div>
   </div>
 </footer>
-<script>
-
-function addRow(){
-  const tb=document.getElementById('lineItems');
-  const tr=document.createElement('tr');
-  tr.innerHTML=`<td><input type="text" aria-label="Line item description" placeholder="Item description" style="width:100%;padding:6px;border:1px solid #e2e8f0;border-radius:6px;font-size:13px"></td>
-<td><input type="number" aria-label="Line item quantity" value="1" min="0" oninput="calcTotals()" style="width:60px;padding:6px;border:1px solid #e2e8f0;border-radius:6px;font-size:13px"></td>
-<td><input type="number" aria-label="Line item unit price" value="0" min="0" step="0.01" oninput="calcTotals()" style="width:90px;padding:6px;border:1px solid #e2e8f0;border-radius:6px;font-size:13px"></td>
-    <td id="rt" style="text-align:right;padding:6px;font-size:13px">$0.00</td>
-    <td><button onclick="this.closest('tr').remove();calcTotals()" style="background:#fee2e2;color:#dc2626;border:none;border-radius:4px;padding:4px 8px;cursor:pointer">?</button></td>`;
-  tb.appendChild(tr);calcTotals();
-}
-function calcTotals(){
-  let sub=0;
-  document.querySelectorAll('#lineItems tr').forEach(tr=>{
-    const inputs=tr.querySelectorAll('input');if(inputs.length<3)return;
-    const qty=parseFloat(inputs[1].value)||0,rate=parseFloat(inputs[2].value)||0;
-    const tot=qty*rate;
-    const td=tr.cells[3];if(td)td.textContent='$'+tot.toFixed(2);sub+=tot;
-  });
-  const discPct=(parseFloat(document.getElementById('discount')?.value)||0)/100;
-  const taxPct=(parseFloat(document.getElementById('taxRate')?.value)||0)/100;
-  const discAmt=sub*discPct;const taxAmt=(sub-discAmt)*taxPct;const total=sub-discAmt+taxAmt;
-  const el=id=>document.getElementById(id);
-  if(el('subtotal'))el('subtotal').textContent='$'+sub.toFixed(2);
-  if(el('discountAmt'))el('discountAmt').textContent='-$'+discAmt.toFixed(2);
-  if(el('taxAmt'))el('taxAmt').textContent='$'+taxAmt.toFixed(2);
-  if(el('totalAmt'))el('totalAmt').textContent='$'+total.toFixed(2);
-
-}
-function printDoc(){
-  var o=document.getElementById('output');
-  if(!o||o.style.display==='none'||o.style.display===''){
-    alert('Please click "Generate" first to create your document, then print.');
-    return;
-  }
-  window.print();
-}
-function copyText(){
-  navigator.clipboard.writeText(document.getElementById('preview-txt')?.textContent||document.getElementById('preview')?.innerText||'').then(()=>{
-    const btn=document.getElementById('copyBtn');
-    if(btn){const orig=btn.textContent;btn.textContent='? Copied!';btn.style.background='#059669';
-    setTimeout(()=>{btn.textContent=orig;btn.style.background='';},2000);}
-  });
-}
-document.addEventListener('DOMContentLoaded',function(){addRow();addRow();calcTotals();});
-window.addEventListener('scroll',function(){var b=document.getElementById('btt');if(b)b.classList.toggle('show',window.scrollY>300);});
-document.querySelectorAll('.faq-item h3').forEach(function(q){q.addEventListener('click',function(){this.parentElement.classList.toggle('open');});});
-
-
-function generateInvoice(){generateDoc();}
-function generateQuote(){generateDoc();}
-function generateDoc(){
-  const esc=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-  const from_=document.getElementById('from')?.value||'Your Business';
-  const to_=document.getElementById('to')?.value||'Client';
-  const num_=document.getElementById('invNum')?.value||document.getElementById('qNum')?.value||'001';
-  const date_=document.getElementById('invDate')?.value||document.getElementById('qDate')?.value||new Date().toISOString().split('T')[0];
-  const due_=document.getElementById('dueDate')?.value||'';
-  const notes=document.getElementById('notes')?.value||'';
-  const taxRate=parseFloat(document.getElementById('taxRate')?.value)||0;
-  const period=document.getElementById('contractPeriod')?.value||'';
-  const maximum=parseFloat(document.getElementById('maxVal')?.value)||0;
-  const extra=[period?'Contract period: '+period:'',maximum?'Maximum authorized value: $'+maximum.toFixed(2):''].filter(Boolean).join(' | ');
-  let sub=0,linesHTML='',linesTxt='';
-  document.querySelectorAll('#lineItems tr').forEach(tr=>{
-    const inputs=tr.querySelectorAll('input');if(inputs.length<3)return;
-    const d=esc(inputs[0].value||'Item or service category');
-    const q=parseFloat(inputs[1].value)||0;
-    const r=parseFloat(inputs[2].value)||0;
-    const tot=q*r;sub+=tot;
-    linesHTML+=`<tr style="border-bottom:1px solid #f1f5f9"><td style="padding:10px 14px">${d}</td><td style="padding:10px 14px;text-align:right">${q}</td><td style="padding:10px 14px;text-align:right">$${r.toFixed(2)}</td><td style="padding:10px 14px;text-align:right;font-weight:600">$${tot.toFixed(2)}</td></tr>`;
-    linesTxt+=`  ${d}  x${q}  $${r.toFixed(2)}  $${tot.toFixed(2)}
-`;
-  });
-  const discPct=(parseFloat(document.getElementById('discount')?.value)||0)/100;
-  const discAmt=sub*discPct;
-  const taxAmt=(sub-discAmt)*(taxRate/100);
-  const total=sub-discAmt+taxAmt;
-  if(maximum>0&&total>maximum){alert('The estimated order total exceeds the maximum BPO value. Adjust the lines or the authorized maximum before generating.');return;}
-  document.getElementById('preview').innerHTML=generateInvoiceHTML(esc(from_),esc(to_),esc(num_),esc(date_),esc(due_),linesHTML,sub,discAmt,taxAmt,total,esc(notes),taxRate,esc(extra));
-  document.getElementById('preview-txt').textContent=linesTxt;
-  document.getElementById('output').style.display='block';
-  document.getElementById('output').scrollIntoView({behavior:'smooth'});
-  if(typeof gtag==='function')gtag('event','document_generated',{document_type:'blanket_purchase_order',estimated_total:total});
-}
-</script>
+<script src="/assets/js/bpo-workflow.js"></script>
 </body>
 </html>
