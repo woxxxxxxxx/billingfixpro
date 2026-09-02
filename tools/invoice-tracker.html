@@ -3,53 +3,12 @@
 <head>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-TPVMTCEC3E">
 </script>
-<script>
-function generateInvoiceHTML(from_,to_,num_,date_,due_,linesHTML,sub,discAmt,taxAmt,total,notes,taxRate,extra){
-  const title=(document.querySelector('h1')||{textContent:'Invoice'}).textContent.replace(' Generator','').replace(' Tool','').replace(' Maker','');
-  return `<div style="font-family:'Helvetica Neue',Arial,sans-serif;max-width:680px;padding:40px;background:#fff;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,0.08)">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:32px;padding-bottom:24px;border-bottom:2px solid #0891b2">
-      <div>
-        <div style="font-size:26px;font-weight:800;color:#0891b2;letter-spacing:-0.5px">${title}</div>
-        <div style="font-size:13px;color:#64748b;margin-top:6px">Invoice #${num_}</div>
-        <div style="font-size:13px;color:#64748b">Date: ${date_}${due_?' &nbsp;|&nbsp; Due: '+due_:''}</div>
-      </div>
-      <div style="text-align:right;font-size:13px;color:#475569">
-        <div style="font-weight:700;color:#0f172a;margin-bottom:4px">From</div>
-        <div>${from_}</div>
-      </div>
-    </div>
-    <div style="background:#f0f9ff;border-left:3px solid #0891b2;padding:14px 18px;border-radius:0 8px 8px 0;margin-bottom:24px;font-size:13px">
-      <div style="font-weight:700;color:#0f172a;margin-bottom:4px">Bill To</div>
-      <div style="color:#475569">${to_}</div>
-      ${extra?'<div style="color:#64748b;margin-top:6px;font-size:12px">'+extra+'</div>':''}
-    </div>
-    <table style="width:100%;border-collapse:collapse;margin-bottom:24px;font-size:13px">
-      <thead><tr style="background:#0891b2">
-        <th style="color:#fff;padding:11px 14px;text-align:left;border-radius:6px 0 0 0">Description</th>
-        <th style="color:#fff;padding:11px 14px;text-align:right">Qty</th>
-        <th style="color:#fff;padding:11px 14px;text-align:right">Unit Price</th>
-        <th style="color:#fff;padding:11px 14px;text-align:right;border-radius:0 6px 0 0">Total</th>
-      </tr></thead>
-      <tbody>${linesHTML}</tbody>
-    </table>
-    <div style="display:flex;justify-content:flex-end">
-      <div style="min-width:240px;font-size:13px">
-        <div style="display:flex;justify-content:space-between;padding:6px 0;color:#475569"><span>Subtotal</span><strong>$${sub.toFixed(2)}</strong></div>
-        ${discAmt>0?'<div style="display:flex;justify-content:space-between;padding:6px 0;color:#dc2626"><span>Discount</span><strong>-$'+discAmt.toFixed(2)+'</strong></div>':''}
-        ${taxAmt>0?'<div style="display:flex;justify-content:space-between;padding:6px 0;color:#475569"><span>Tax ('+taxRate+'%)</span><strong>$'+taxAmt.toFixed(2)+'</strong></div>':''}
-        <div style="display:flex;justify-content:space-between;padding:10px 0;margin-top:6px;border-top:2px solid #0891b2;font-size:16px;font-weight:800;color:#0891b2"><span>Total Due</span><span>$${total.toFixed(2)}</span></div>
-      </div>
-    </div>
-    ${notes?'<div style="margin-top:20px;padding-top:16px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b"><strong style="color:#475569">Notes:</strong> '+notes+'</div>':''}
-  </div>`;
-}
-
-</script><script>  window.dataLayer = window.dataLayer || [];  function gtag(){dataLayer.push(arguments);}  gtag('js', new Date());  gtag('config', 'G-TPVMTCEC3E');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TPVMTCEC3E');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<title>Invoice Payment Tracker - Free Online Tool | BillingFixPro</title>
-<meta name="description" content="Create a professional Invoice Tracker with itemized billing, tax calculations, and payment terms. Free online tool for freelancers and small businesses - no signup needed.">
+<title>Invoice Tracker with Aging Buckets and CSV Export | BillingFixPro</title>
+<meta name="description" content="Track invoice status, amounts paid, overdue balances, owners, next actions, and accounts-receivable aging buckets in your browser. Export a review-ready CSV.">
 <link rel="canonical" href="https://billingfixpro.com/tools/invoice-tracker.html">
 <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--primary:#0891b2;--primary-dark:#0e7490;--primary-light:#ecfeff;--primary-dim:rgba(8,145,178,.08);--bg:#f8fafc;--bg2:#fff;--text:#1e293b;--text2:#475569;--text3:#94a3b8;--border:#e2e8f0;--radius:12px;--radius-sm:8px;--shadow:0 1px 3px rgba(0,0,0,.08),0 1px 6px rgba(0,0,0,.04)}
@@ -115,50 +74,11 @@ footer{background:var(--text);color:#94a3b8;padding:28px 20px}
 .footer-copy{font-size:13px;width:100%}
 @media(max-width:640px){.form-grid{grid-template-columns:1fr}.related-grid{grid-template-columns:1fr}.tool-hero h1{font-size:1.5rem}}
 .faq-section{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow);margin-bottom:24px}.faq-section h2{font-size:1.1rem;font-weight:700;margin-bottom:20px}.faq-item{border-bottom:1px solid var(--border);padding:16px 0}.faq-item:last-child{border-bottom:none;padding-bottom:0}.faq-item h3{font-size:14px;font-weight:700;color:var(--text);margin-bottom:8px}.faq-item p{font-size:14px;color:var(--text2);line-height:1.7}
-@media print{header,footer,.ad-slot,.ad-top,.ad-middle,.ad-bottom,.form-card,.tool-hero,.breadcrumb,.seo-section,.faq-section,.related-section,.affiliate-section,.download-row,#btt{display:none!important}body{background:#fff!important}main{padding:0!important}#output{display:block!important;box-shadow:none!important;border:none!important;padding:0!important}}</style>
+.tracker-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btn-secondary{padding:11px 18px;background:#fff;color:var(--primary);border:1.5px solid var(--primary);border-radius:var(--radius-sm);font-size:14px;font-weight:700;cursor:pointer}.tracker-message{min-height:24px;margin-top:12px;font-size:13px;color:var(--text2)}.tracker-message.error{color:#b91c1c}.tracker-message.success{color:#047857}.summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}.summary-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:18px}.summary-card small{display:block;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.04em}.summary-card strong{display:block;font-size:1.35rem;margin-top:6px}.summary-card.alert strong{color:#b91c1c}.table-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-bottom:24px}.table-card h2{font-size:1rem;margin-bottom:6px}.table-note{font-size:13px;color:var(--text2);margin-bottom:14px}.table-scroll{overflow-x:auto}.tracker-table{width:100%;min-width:780px;border-collapse:collapse;font-size:13px}.tracker-table th,.tracker-table td{padding:10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}.tracker-table th{color:var(--text2);background:#f8fafc}.tracker-table td.amount{text-align:right;white-space:nowrap}.tracker-table select{max-width:120px;padding:6px;border:1px solid var(--border);border-radius:6px;background:#fff}.row-actions{display:flex;gap:6px}.row-actions button{border:1px solid var(--border);background:#fff;border-radius:6px;padding:5px 8px;cursor:pointer}.badge{display:inline-block;padding:3px 7px;border-radius:999px;background:#e0f2fe;color:#075985;font-size:11px;font-weight:700}.badge.overdue{background:#fee2e2;color:#991b1b}.empty-state{padding:24px;text-align:center;color:var(--text3)}.privacy-note{padding:14px 16px;border-left:3px solid var(--primary);background:var(--primary-light);font-size:13px;color:var(--text2);margin-top:16px}.aging-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.aging-cell{padding:12px;border:1px solid var(--border);border-radius:8px;background:#fff}.aging-cell span{display:block;font-size:12px;color:var(--text3)}.aging-cell strong{display:block;margin-top:4px}@media(max-width:760px){.summary-grid{grid-template-columns:repeat(2,1fr)}.aging-grid{grid-template-columns:repeat(2,1fr)}.form-card,.table-card,.seo-section,.faq-section{padding:20px}}@media print{header,footer,.ad-slot,.ad-top,.ad-middle,.ad-bottom,.form-card,.tool-hero,.breadcrumb,.seo-section,.faq-section,.related-section,.tracker-actions,#btt{display:none!important}body{background:#fff!important}main{padding:0!important}.table-card{box-shadow:none;border:0;padding:0}.table-scroll{overflow:visible}.tracker-table{min-width:0}}</style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1638874323475457" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/assets/css/tool-modules.css"><!-- DIFFERENTIATED-LOGIC-BEGIN -->
-<script>
-// === Invoice Tracker (status state machine + aging buckets) ===
-window.INVOICE_STATUSES = ['draft','sent','viewed','partial','paid','overdue','disputed','written_off'];
-window.INVOICE_TRANSITIONS = {
-  draft:    ['sent','written_off'],
-  sent:     ['viewed','partial','paid','overdue','disputed'],
-  viewed:   ['partial','paid','overdue','disputed'],
-  partial:  ['paid','overdue','disputed'],
-  overdue:  ['partial','paid','disputed','written_off'],
-  disputed: ['paid','written_off'],
-  paid:     [],
-  written_off: []
-};
-window.bucketInvoiceAge = function (issueDate, paidDate) {
-  var ref = paidDate ? new Date(paidDate) : new Date();
-  var days = Math.floor((ref - new Date(issueDate)) / 86400000);
-  if (days <= 0)  return 'current';
-  if (days <= 30) return '1-30 days';
-  if (days <= 60) return '31-60 days';
-  if (days <= 90) return '61-90 days';
-  return '90+ days';
-};
-window.canTransitionInvoice = function (from, to) {
-  var allowed = window.INVOICE_TRANSITIONS[from] || [];
-  return allowed.indexOf(to) >= 0;
-};
-window.summarizeAR = function (invoices) {
-  if (!Array.isArray(invoices)) invoices = [];
-  var sum = { current: 0, '1-30 days': 0, '31-60 days': 0, '61-90 days': 0, '90+ days': 0, totalOutstanding: 0 };
-  invoices.forEach(function (inv) {
-    if (inv.status === 'paid' || inv.status === 'written_off') return;
-    var bucket = window.bucketInvoiceAge(inv.issueDate);
-    sum[bucket] += +inv.amount || 0;
-    sum.totalOutstanding += +inv.amount || 0;
-  });
-  return sum;
-};
-</script>
-<!-- DIFFERENTIATED-LOGIC-END -->
-<meta property="og:title" content="Invoice Payment Tracker - Free Online Tool | BillingFixPro">
-<meta property="og:description" content="Create a professional Invoice Tracker with itemized billing, tax calculations, and payment terms. Free online tool for freelancers and small businesses - no signup needed.">
+<link rel="stylesheet" href="/assets/css/tool-modules.css">
+<meta property="og:title" content="Invoice Tracker with Aging Buckets and CSV Export | BillingFixPro">
+<meta property="og:description" content="Track invoice status, overdue balances, owners, next actions, and accounts-receivable aging buckets in your browser.">
 <meta property="og:url" content="https://billingfixpro.com/tools/invoice-tracker.html">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -180,163 +100,68 @@ window.summarizeAR = function (invoices) {
 <main id="main-content">
   <div class="tool-hero">
     <h1>Invoice Payment Tracker</h1>
-    <p>Free online invoice payment tracker &mdash; no signup required. Generate and download professional documents instantly.</p>
+    <p>Build a weekly accounts-receivable review: record invoice balances, see aging and overdue risk, assign the next action, and export the current ledger.</p>
   </div>
 
-<div class="form-card">
-  <h2>Invoice Details</h2>
+<form class="form-card" id="trackerForm" novalidate>
+  <h2>Add or update one invoice record</h2>
+  <input id="recordId" type="hidden">
   <div class="form-grid">
-    <div class="field"><label>From (Your Business)</label><input id="from" type="text" placeholder="Your Name / Business" aria-label="Your Name / Business"></div>
-    <div class="field"><label>Bill To (Client)</label><input id="to" type="text" placeholder="Client Name / Company" aria-label="Client Name / Company"></div>
-    <div class="field"><label>Invoice #</label><input id="invNum" type="text" placeholder="INV-001" value="INV-001" aria-label="INV 001"></div>
-    <div class="field"><label>Invoice Date</label><input id="invDate" type="date" aria-label="InvDate"></div>
-    <div class="field"><label>Due Date</label><input id="dueDate" type="date" aria-label="DueDate"></div>
-    <div class="field"><label>Tax Rate (%)</label><input id="taxRate" type="number" value="0" step="0.1" oninput="calcTotals()" aria-label="TaxRate"></div>
-    <div class="field"><label>Discount (%)</label><input id="discount" type="number" value="0" step="0.1" oninput="calcTotals()" aria-label="Discount"></div>
+    <div class="field"><label for="invoiceNumber">Invoice number</label><input id="invoiceNumber" required maxlength="60" placeholder="INV-1042"></div>
+    <div class="field"><label for="clientName">Client or account</label><input id="clientName" required maxlength="100" placeholder="Example client"></div>
+    <div class="field"><label for="issueDate">Issue date</label><input id="issueDate" type="date" required></div>
+    <div class="field"><label for="dueDate">Due date</label><input id="dueDate" type="date" required></div>
+    <div class="field"><label for="invoiceAmount">Invoice amount ($)</label><input id="invoiceAmount" type="number" min="0.01" step="0.01" required placeholder="2500.00"></div>
+    <div class="field"><label for="amountPaid">Amount paid ($)</label><input id="amountPaid" type="number" min="0" step="0.01" value="0" required></div>
+    <div class="field"><label for="invoiceStatus">Recorded status</label><select id="invoiceStatus"><option value="sent">Sent</option><option value="viewed">Viewed</option><option value="partial">Partially paid</option><option value="paid">Paid</option><option value="disputed">Disputed</option><option value="written_off">Written off</option></select></div>
+    <div class="field"><label for="owner">Follow-up owner</label><input id="owner" maxlength="80" placeholder="Name or role"></div>
+    <div class="field"><label for="lastContact">Last contact</label><input id="lastContact" type="date"></div>
+    <div class="field"><label for="nextActionDate">Next action date</label><input id="nextActionDate" type="date"></div>
+    <div class="field full"><label for="nextAction">Next action and evidence</label><textarea id="nextAction" maxlength="300" placeholder="Example: Email accounts payable; attach approved timesheet and note reply"></textarea></div>
   </div>
-</div>
-<div class="form-card">
-  <h2>Line Items</h2>
-  <table style="width:100%;border-collapse:collapse">
-    <thead><tr style="font-size:12px;color:var(--text2);text-align:left"><th style="padding:6px">Description</th><th style="padding:6px">Qty</th><th style="padding:6px">Rate ($)</th><th style="padding:6px;text-align:right">Total</th><th></th></tr></thead>
-    <tbody id="lineItems"></tbody>
-  </table>
-  <button onclick="addRow()" style="margin-top:12px;padding:8px 16px;background:var(--primary-light);color:var(--primary);border:1.5px solid var(--primary);border-radius:var(--radius-sm);font-size:13px;font-weight:600;cursor:pointer">+ Add Item</button>
-  <div style="margin-top:20px;text-align:right;font-size:14px;line-height:2">
-    <div>Subtotal: <strong id="subtotal">$0.00</strong></div>
-    <div>Discount: <strong id="discountAmt">-$0.00</strong></div>
-    <div>Tax: <strong id="taxAmt">$0.00</strong></div>
-    <div style="font-size:16px;font-weight:800;color:var(--primary)">Total Due: <strong id="totalAmt">$0.00</strong></div>
-  </div>
-  <div class="field full" style="margin-top:16px"><label>Notes / Payment Terms</label><textarea id="notes" placeholder="Payment due within 30 days. Thank you for your business." aria-label="Payment Due Within 30 Days. Thank You For Your Business."></textarea></div>
-  <button class="btn-primary" onclick="generateInvoice()">Generate Invoice</button>
-</div>
-<div id="output" class="preview-card" style="display:none">
-  <h2>Invoice Preview</h2>
-  <div id="preview"></div><pre id="preview-txt" style="display:none"></pre>
-  <div class="download-row">
-    <button id="copyBtn" class="btn-dl btn-dl-doc" onclick="copyText()">Copy Text</button>
-    <button class="btn-dl btn-dl-pdf" onclick="printDoc()">Print / Save PDF</button>
-  </div>
-</div>
+  <div class="tracker-actions"><button class="btn-primary" id="saveRecord" type="submit">Save invoice record</button><button class="btn-secondary" id="cancelEdit" type="button" hidden>Cancel edit</button><button class="btn-secondary" id="loadSample" type="button">Load 3 clearly marked demo records</button></div>
+  <p class="tracker-message" id="trackerMessage" role="status" aria-live="polite"></p>
+  <p class="privacy-note"><strong>Local record boundary:</strong> records are saved in this browser's local storage by the tool code. The page still loads the analytics and advertising resources described in the Privacy Policy. Do not enter bank details, tax IDs, customer secrets, or other sensitive data. Export and clear records before leaving a shared device.</p>
+</form>
 
-  <div class="tool-content-modules">
-  <div class="tool-info-card">
-    <h2 class="tool-info-title">How to Use Invoice Tracker</h2>
-    <ol class="tool-steps">
-    <li>Enter your business name and contact information in the 'From' field.</li>
-    <li>Fill in your client's details in the 'Bill To' section.</li>
-    <li>Add line items with descriptions, quantities, and unit prices.</li>
-    <li>Set your tax rate and any applicable discounts.</li>
-    <li>Click Generate to create your Invoice Tracker document.</li>
-    <li>Download as PDF or copy the formatted text for your records.</li>
-    </ol>
-  </div>
-  <div class="tool-info-card">
-    <h2 class="tool-info-title">Common Use Cases</h2>
-    <ul class="tool-use-cases">
-    <li><strong>Freelance Billing:</strong> Create professional invoices for client projects with itemized services and payment terms.</li>
-    <li><strong>Small Business:</strong> Generate branded invoices for products sold or services rendered to customers.</li>
-    <li><strong>Contractor Work:</strong> Bill clients for hourly or project-based work with detailed line items.</li>
-    <li><strong>Recurring Services:</strong> Produce consistent invoices for ongoing retainer or subscription arrangements.</li>
-    <li><strong>International Clients:</strong> Create invoices with proper tax handling for cross-border transactions.</li>
-    </ul>
-  </div>
-</div>
+<section class="summary-grid" aria-label="Accounts receivable summary">
+  <div class="summary-card"><small>Open balance</small><strong id="summaryOutstanding">$0.00</strong></div>
+  <div class="summary-card alert"><small>Past due</small><strong id="summaryOverdue">$0.00</strong></div>
+  <div class="summary-card"><small>Recorded paid</small><strong id="summaryPaid">$0.00</strong></div>
+  <div class="summary-card"><small>Invoices</small><strong id="summaryCount">0</strong></div>
+</section>
+
+<section class="table-card">
+  <h2>Open-balance aging</h2>
+  <p class="table-note">Aging uses the due date and today's date. Paid and written-off records are excluded; partial payments use the remaining balance.</p>
+  <div class="aging-grid" id="agingGrid"></div>
+</section>
+
+<section class="table-card">
+  <h2>Invoice review list</h2>
+  <p class="table-note">Past due is calculated separately from the recorded workflow status so an overdue disputed or partially paid invoice remains visible.</p>
+  <div class="tracker-actions"><button class="btn-secondary" id="exportCsv" type="button">Export CSV</button><button class="btn-secondary" id="copyReview" type="button">Copy weekly review</button><button class="btn-secondary" id="clearRecords" type="button">Clear saved records</button></div>
+  <div class="table-scroll"><table class="tracker-table"><thead><tr><th>Invoice / client</th><th>Due / age</th><th>Status</th><th>Owner / next action</th><th>Amount</th><th>Balance</th><th>Actions</th></tr></thead><tbody id="trackerRows"></tbody></table></div>
+  <div class="empty-state" id="emptyState">No invoice records yet. Add one above or load the demo records.</div>
+</section>
 
 <div class="seo-section">
-<h2>About Invoice Payment Tracker</h2>
-<p>BillingFixPro's Invoice Payment Tracker is a free, professional-grade online tool designed to streamline your billing and financial document workflow. Whether you are a freelancer, small business owner, or financial professional, this tool provides everything you need to produce accurate, polished documents quickly and easily &mdash; no account required, no software to install, and completely free to use.</p>
-<p>Our Invoice Payment Tracker is designed for real-world business needs. The interface is clean and intuitive, allowing you to complete your task efficiently without navigating complex menus or reading lengthy instructions. Enter your information, and the tool takes care of formatting, calculations, and layout &mdash; delivering a professional result ready for immediate use.</p>
-<p>Quality billing documentation is essential for every business. It creates clear financial records, communicates professionalism to clients and partners, and provides the paper trail required for accounting, tax filing, and audits. Our Invoice Payment Tracker ensures your financial documents meet professional standards every time, regardless of your design or technical background.</p>
-<p>Consistency in documentation saves time and reduces errors. Rather than recreating documents from scratch each time, BillingFixPro gives you a reliable, standardised tool that produces consistent output across every use. This makes it easier to maintain organised records, respond quickly to client requests, and keep your billing process running smoothly even during busy periods.</p>
-<p>The Invoice Payment Tracker is part of BillingFixPro's extensive library of free billing and financial tools, covering the complete document lifecycle &mdash; from initial quotes and purchase orders through invoices, receipts, payment agreements, and follow-up notices. Each tool is designed to integrate seamlessly into a professional billing workflow, giving you everything you need in one place.</p>
-<p>We are committed to providing small businesses, freelancers, and independent professionals with the same quality of tools that larger companies access through expensive software &mdash; at zero cost. BillingFixPro believes professional billing tools should be accessible to everyone. Use this tool as often as you need, on any device, any time &mdash; always free.</p>  </div>
-  <div class="faq-section">
-  <h2>Frequently Asked Questions</h2>
-  <div class="faq-item">
-    <h3>Q: What information should I include on my </h3>
-    <p>A: A complete Invoice Tracker should include your business name and contact details, client information, a unique invoice number, date issued, payment due date, itemized list of services or products with quantities and prices, applicable taxes, payment terms, and the total amount due. Including clear payment instructions helps ensure faster payment.</p>
-  </div>
-  <div class="faq-item">
-    <h3>Q: Do I need to install any software?</h3>
-    <p>A: No software installation is required. The Invoice Payment Tracker works entirely in your web browser on any device &mdash; desktop, laptop, tablet, or smartphone. Simply visit the page and start using it immediately.</p>
-  </div>
-  <div class="faq-item">
-    <h3>Q: Can I save or download my output?</h3>
-    <p>A: Yes. You can download your generated document as a PDF, print it directly from your browser, or copy the content for use in other applications. All output options are free and immediately available.</p>
-  </div>
-  <div class="faq-item">
-    <h3>Q: Is my data secure when using this tool?</h3>
-    <p>A: All data you enter is processed locally in your browser and is never transmitted to or stored on BillingFixPro's servers. Your business and financial information stays completely private and secure.</p>
-  </div>
-  <div class="faq-item">
-    <h3>Q: Can I use this tool for multiple clients or projects?</h3>
-    <p>A: Yes, use the Invoice Payment Tracker as many times as needed, for as many clients or projects as you have. There are no usage limits, and each session starts fresh with no data carried over from previous uses.</p>
-  </div>
+  <h2>How to run the weekly receivables review</h2>
+  <p>Start with the open balance, then inspect past-due records by due-date aging. For each account, confirm the invoice, approval evidence, amount received, last contact, owner, and a dated next action. A status without a next action does not resolve collection risk.</p>
+  <p>The aging buckets are operational groupings, not accounting or legal conclusions. This tool uses calendar days after the due date. Your accounting policy may use statement dates, month-end cutoffs, allowances, write-off approval, or jurisdiction-specific collection rules. Reconcile the CSV against the accounting system before making financial decisions.</p>
+  <h2>Evidence to keep outside this tracker</h2>
+  <p>Keep the issued invoice, delivery or acceptance record, payment confirmation, credit note, dispute correspondence, and any approved write-off in the system of record. The browser ledger is a review aid; it does not send reminders, verify bank receipts, modify invoices, or replace bookkeeping controls.</p>
 </div>
-  <div class="related-section">
-    <h2>Related Tools</h2>
-    <div class="related-grid">
 
-<a href="/tools/payment-history.html" class="related-card"><div class="related-card-name">Payment History Template</div><div class="related-card-desc">Free online tool</div></a>
-
+<div class="faq-section">
+  <h2>Invoice tracker questions</h2>
+  <div class="faq-item"><h3>What does this tracker calculate?</h3><p>It calculates the remaining balance, past-due amount, and five due-date aging buckets: current, 1&ndash;30, 31&ndash;60, 61&ndash;90, and 90+ days.</p></div>
+  <div class="faq-item"><h3>Does the tracker send payment reminders?</h3><p>No. It records an owner and next action for manual review. Nothing is emailed or sent automatically.</p></div>
+  <div class="faq-item"><h3>Where are records saved?</h3><p>The tool code saves them in local storage in this browser. Clearing site data or using another browser removes access, so export a CSV when the ledger matters.</p></div>
+  <div class="faq-item"><h3>Can I treat the export as an accounting ledger?</h3><p>No. Reconcile it against invoices, credits, payment records, and the accounting system. Tax, bad-debt, and collection treatment require the applicable policy and qualified review.</p></div>
 </div>
-  </div>
-<div class="related-section">
-  <h2>More Tools You May Like</h2>
-  <div class="related-grid">
-<a href="/tools/invoice-generator.html" class="related-card"><div class="related-card-name">Invoice Generator</div><div class="related-card-desc">Free online tool</div></a>
 
-<a href="/tools/payment-history.html" class="related-card"><div class="related-card-name">Payment History</div><div class="related-card-desc">Free online tool</div></a>
-  </div>
-</div>
-<!-- AFFILIATE_SECTION_START -->
-<style>
-.affiliate-section{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow);margin-bottom:24px}
-.affiliate-section h2{font-size:1rem;font-weight:700;margin-bottom:16px;color:var(--text)}
-.affiliate-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.affiliate-card{display:flex;align-items:center;gap:14px;padding:16px;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:var(--bg2);transition:all .15s;color:var(--text);text-decoration:none}
-.affiliate-card:hover{border-color:var(--primary);background:var(--primary-light);transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.08)}
-.affiliate-logo{width:42px;height:42px;border-radius:var(--radius-sm);background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0}
-.affiliate-content{flex:1;min-width:0}
-.affiliate-name{font-size:14px;font-weight:700;color:var(--text)}
-.affiliate-desc{font-size:12px;color:var(--text3);margin-top:2px;line-height:1.4}
-.affiliate-cta{font-size:12px;font-weight:700;color:var(--primary);white-space:nowrap;padding:6px 12px;border:1.5px solid var(--primary);border-radius:var(--radius-sm);transition:all .15s;flex-shrink:0}
-.affiliate-card:hover .affiliate-cta{background:var(--primary);color:#fff}
-</style>
-<section class="affiliate-section">
-  <h2>Recommended Accounting Tools</h2>
-  <div class="affiliate-grid">
-    <!-- AFFILIATE_LINK: replace with actual affiliate URL -->
-    <a href="https://freshbooks.com" rel="sponsored nofollow noopener" target="_blank" class="affiliate-card">
-      <div class="affiliate-logo">FB</div>
-      <div class="affiliate-content">
-        <div class="affiliate-name">FreshBooks</div>
-        <div class="affiliate-desc">Simple invoicing &amp; accounting for small business</div>
-      </div>
-      <span class="affiliate-cta">Try Free &#8594;</span>
-    </a>
-<!-- AFFILIATE_LINK: replace with actual affiliate URL -->
-    <a href="https://monday.com" rel="sponsored nofollow noopener" target="_blank" class="affiliate-card">
-      <div class="affiliate-logo">Mo</div>
-      <div class="affiliate-content">
-        <div class="affiliate-name">Monday.com</div>
-        <div class="affiliate-desc">Track projects and billing in one place</div>
-      </div>
-      <span class="affiliate-cta">Try Free &#8594;</span>
-    </a>
-<!-- AFFILIATE_LINK: replace with actual affiliate URL -->
-    <a href="https://deel.com" rel="sponsored nofollow noopener" target="_blank" class="affiliate-card">
-      <div class="affiliate-logo">De</div>
-      <div class="affiliate-content">
-        <div class="affiliate-name">Deel</div>
-        <div class="affiliate-desc">Pay contractors &amp; remote teams globally</div>
-      </div>
-      <span class="affiliate-cta">Try Free &#8594;</span>
-    </a>
-  </div>
-</section>
+<div class="related-section"><h2>Continue the billing workflow</h2><div class="related-grid"><a href="/tools/payment-history.html" class="related-card"><div class="related-card-name">Payment History</div><div class="related-card-desc">Create a dated payment record</div></a><a href="/blog/accounts-receivable-aging.html" class="related-card"><div class="related-card-name">Accounts Receivable Aging Guide</div><div class="related-card-desc">Review ownership, buckets, and evidence</div></a><a href="/blog/late-payment-reminders.html" class="related-card"><div class="related-card-name">Late Payment Reminder Guide</div><div class="related-card-desc">Plan a documented follow-up sequence</div></a><a href="/tools/invoice-generator.html" class="related-card"><div class="related-card-name">Invoice Generator</div><div class="related-card-desc">Create an invoice before tracking it</div></a></div></div>
 
 
 </main>
@@ -353,88 +178,6 @@ window.summarizeAR = function (invoices) {
     <div class="footer-copy">&copy; 2025 BillingFixPro. All rights reserved.</div>
   </div>
 </footer>
-<script>
-const _TOOL_SIGNATURE = {"id":"invoice-tracker","outputFormat":"log","defaultDue":7};
-
-function addRow(){
-  const tb=document.getElementById('lineItems');
-  const tr=document.createElement('tr');
-  tr.innerHTML=`<td><input type="text" placeholder="Item description" style="width:100%;padding:6px;border:1px solid #e2e8f0;border-radius:6px;font-size:13px" aria-label="Item Description"></td>
-    <td><input type="number" value="1" min="0" oninput="calcTotals()" style="width:60px;padding:6px;border:1px solid #e2e8f0;border-radius:6px;font-size:13px" aria-label="Input Input"></td>
-    <td><input type="number" value="0" min="0" step="0.01" oninput="calcTotals()" style="width:90px;padding:6px;border:1px solid #e2e8f0;border-radius:6px;font-size:13px" aria-label="Input Input"></td>
-    <td id="rt" style="text-align:right;padding:6px;font-size:13px">$0.00</td>
-    <td><button onclick="this.closest('tr').remove();calcTotals()" style="background:#fee2e2;color:#dc2626;border:none;border-radius:4px;padding:4px 8px;cursor:pointer">&times;</button></td>`;
-  tb.appendChild(tr);
-  calcTotals();
-}
-function calcTotals(){
-  let sub=0;
-  document.querySelectorAll('#lineItems tr').forEach(tr=>{
-    const inputs=tr.querySelectorAll('input');
-    if(inputs.length<3)return;
-    const qty=parseFloat(inputs[1].value)||0;
-    const rate=parseFloat(inputs[2].value)||0;
-    const tot=qty*rate;
-    const td=tr.querySelector('#rt')||tr.cells[3];
-    if(td)td.textContent='$'+tot.toFixed(2);
-    sub+=tot;
-  });
-  const disc=(parseFloat(document.getElementById('discount').value)||0)/100;
-  const tax=(parseFloat(document.getElementById('taxRate').value)||0)/100;
-  const discAmt=sub*disc;
-  const taxAmt=(sub-discAmt)*tax;
-  const total=sub-discAmt+taxAmt;
-  document.getElementById('subtotal').textContent='$'+sub.toFixed(2);
-  document.getElementById('discountAmt').textContent='-$'+discAmt.toFixed(2);
-  document.getElementById('taxAmt').textContent='$'+taxAmt.toFixed(2);
-  document.getElementById('totalAmt').textContent='$'+total.toFixed(2);
-}
-function generateInvoice(){
-  const from=document.getElementById('from').value||'Your Business';
-  const to=document.getElementById('to').value||'Client Name';
-  const invNum=document.getElementById('invNum').value||'INV-001';
-  const date=document.getElementById('invDate').value||new Date().toISOString().split('T')[0];
-  const due=document.getElementById('dueDate').value||'';
-  let linesHTML='',linesTxt='';
-  document.querySelectorAll('#lineItems tr').forEach(tr=>{
-    const inputs=tr.querySelectorAll('input');if(inputs.length<3)return;
-    const d=inputs[0].value||'Service';
-    const q=parseFloat(inputs[1].value)||0;
-    const r=parseFloat(inputs[2].value)||0;
-    const tot=q*r;
-    linesHTML+=`<tr style="border-bottom:1px solid #f1f5f9"><td style="padding:10px 14px">${d}</td><td style="padding:10px 14px;text-align:right">${q}</td><td style="padding:10px 14px;text-align:right">$${r.toFixed(2)}</td><td style="padding:10px 14px;text-align:right;font-weight:600">$${tot.toFixed(2)}</td></tr>`;
-    linesTxt+=`  ${d}  x${q}  $${r.toFixed(2)}  $${tot.toFixed(2)}
-`;
-  });
-  const out=document.getElementById('output');
-  out.style.display='block';
-  document.getElementById('preview').textContent=
-`INVOICE
-${'='.repeat(50)}
-From: ${from}
-To:   ${to}
-
-Invoice #: ${invNum}
-Date:      ${date}${due?'\nDue:       '+due:''}
-
-${'-'.repeat(50)}
-DESCRIPTION                    QTY   RATE    AMOUNT
-${'-'.repeat(50)}
-${linesTxt}${'-'.repeat(50)}
-Subtotal:  ${document.getElementById('subtotal').textContent}
-Discount:  ${document.getElementById('discountAmt').textContent}
-Tax:       ${document.getElementById('taxAmt').textContent}
-${'-'.repeat(50)}
-TOTAL DUE: ${document.getElementById('totalAmt').textContent}
-${'='.repeat(50)}
-${document.getElementById('notes').value?'Notes: '+document.getElementById('notes').value:''}`;
-}
-function copyText(){
-  navigator.clipboard.writeText(document.getElementById('preview-txt')?.textContent||document.getElementById('preview')?.innerText||'');
-  const b=document.getElementById('copyBtn');b.textContent='Copied!';setTimeout(()=>b.textContent='Copy',2000);
-}
-function printDoc(){window.print()}
-window.onload=()=>{addRow();calcTotals()};
-</script>
+<script src="/assets/js/invoice-tracker.js?v=20260902" defer></script>
 </body>
 </html>

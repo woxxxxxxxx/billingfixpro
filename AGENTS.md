@@ -1,5 +1,13 @@
 # BillingFixPro
 
+## Invoice Tracker Functional Rebuild - 2026-09-02
+- Rebuilt `/tools/invoice-tracker.html` from a mislabeled invoice generator into a browser-local accounts-receivable review tool with open/past-due/paid summaries, five due-date aging buckets, remaining-balance math, owner and next-action evidence, edit/delete/status workflows, CSV export, weekly-review copy, and explicitly synthetic demo records.
+- Dedicated behavior is in `assets/js/invoice-tracker.js`; do not replace it with the generic invoice-generator script or the unused historical status-machine snippet.
+- Input validation rejects duplicate invoice numbers, due dates before issue dates, invalid amounts, and paid amounts above the invoice amount. User content is rendered with DOM text nodes rather than HTML.
+- Desktop and 390px Chrome QA verified the `$5,950` demo open balance, `$4,700` past-due balance, all aging buckets, persistence, CSV, clipboard output, date validation, no injected elements, one H1, and zero horizontal overflow.
+- The page now states the local-storage and third-party-resource boundary instead of promising complete privacy or security. It does not send reminders or replace the accounting system.
+- Hold the revised URL stable through 2026-09-16 except for verified production defects. A technical pass is not an AdSense approval or content-value determination.
+
 ## Maintenance Verification - 2026-08-30
 - BPO tool revision `6013dc6` is live: complete text export, input/ceiling/date validation, stale-output invalidation, clipboard fallback and mobile layout fixes.
 - Dedicated behavior is in `assets/js/bpo-workflow.js`; do not restore the unused legacy BPO validation block or overwrite with a generic invoice script.
