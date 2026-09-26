@@ -1,0 +1,107 @@
+{
+  "scope": "Publisher-run automated software checks; not independent accounting review or compliance certification.",
+  "page": "/tools/payment-history.html",
+  "normalizedPageSha256": "1c65e0eaa2fef720f4dac4217871749ce90562e3bfd54628082aa045f6ab9800",
+  "checkedAt": "2026-09-26T15:54:17.104Z",
+  "mode": "local",
+  "browser": "Chrome",
+  "viewports": [
+    1440,
+    390
+  ],
+  "checks": [
+    {
+      "width": 1440,
+      "case": "five-status-example",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "case": "partial-outstanding-portion",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "case": "partial-settled-without-duplicate",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "case": "five-status-example",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "case": "partial-outstanding-portion",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "case": "partial-settled-without-duplicate",
+      "passed": true
+    }
+  ],
+  "analyticsBlocked": true,
+  "cases": [
+    {
+      "name": "five-status-example",
+      "rows": [
+        [
+          100,
+          "Paid"
+        ],
+        [
+          20,
+          "Pending"
+        ],
+        [
+          30,
+          "Partial"
+        ],
+        [
+          40,
+          "Overdue"
+        ],
+        [
+          50,
+          "Refunded"
+        ]
+      ],
+      "paid": "$100.00",
+      "pending": "$50.00",
+      "combined": "$150.00"
+    },
+    {
+      "name": "partial-outstanding-portion",
+      "rows": [
+        [
+          400,
+          "Paid"
+        ],
+        [
+          600,
+          "Partial"
+        ]
+      ],
+      "paid": "$400.00",
+      "pending": "$600.00",
+      "combined": "$1000.00"
+    },
+    {
+      "name": "partial-settled-without-duplicate",
+      "rows": [
+        [
+          400,
+          "Paid"
+        ],
+        [
+          600,
+          "Paid"
+        ]
+      ],
+      "paid": "$1000.00",
+      "pending": "$0.00",
+      "combined": "$1000.00"
+    }
+  ]
+}

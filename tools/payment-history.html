@@ -135,7 +135,7 @@ footer{background:var(--text);color:#94a3b8;padding:28px 20px}
   <div class="tool-hero">
     <h1>Free Payment History Template</h1>
     <p>Track paid, pending, partial, overdue and refunded transactions in one browser-based record. Add references and payment methods, review the totals, then download CSV, copy text or save a printable PDF.</p>
-    <div class="review-line"><span>Updated September 26, 2026</span><span>No signup required</span><a href="/editorial-policy.html">Editorial policy</a></div>
+    <div class="review-line"><span>Updated September 26, 2026</span><a href="/about.html">Published by BillingFixPro</a><a href="#method-heading">Method and verification</a><a href="/editorial-policy.html">Editorial policy</a></div>
     <div class="output-strip"><div><strong>PDF</strong>Formatted client record</div><div><strong>CSV</strong>Spreadsheet-ready rows</div><div><strong>Text</strong>Email or case-note copy</div></div>
   </div>
 
@@ -177,7 +177,7 @@ footer{background:var(--text);color:#94a3b8;padding:28px 20px}
     <button type="button" class="btn-primary" onclick="generateDoc()" style="margin-top:0">Generate Payment History</button>
     <button type="button" class="btn-secondary" onclick="loadExample()">Load Example</button>
     <button type="button" class="btn-secondary" onclick="downloadCSV()">Download CSV</button>
-    <span class="privacy-note">Entries stay in this browser and are not saved by BillingFixPro.</span>
+    <span class="privacy-note">This form has no account or save service. Export before leaving. The page also loads analytics; see <a href="#data-boundary">data boundaries</a>.</span>
   </div>
 </div>
 <div id="output" class="preview-card" style="display:none">
@@ -204,6 +204,24 @@ footer{background:var(--text);color:#94a3b8;padding:28px 20px}
     <p>CSV contains the six transaction columns shown above the form, not account details or summary totals. The printable document contains the account, reporting period, notes and totals. Dates label the reporting period; they do not filter rows automatically. Remove out-of-period rows and verify references against your source records. Download your work before closing or refreshing this page.</p>
     <p>For invoice due dates, unpaid balances and aging, use the <a href="/tools/invoice-tracker.html">Invoice Tracker</a>.</p>
   </section>
+  <section class="worked-example" aria-labelledby="method-heading">
+    <h2 id="method-heading">Method, evidence and limits</h2>
+    <p>This is a manually prepared summary, not a bank statement, proof that a payment cleared, or a credit-report payment history. The formulas below describe this tool's behavior, not an accounting standard. Use one currency per document; amounts display a dollar sign and the tool does not convert currencies.</p>
+    <h3>Reproduce the status calculation</h3>
+    <p>Enter these five fictional rows to check how each status affects the result. Paid adds to Total Paid. Pending and Partial add their entire entered amount to Total Pending. Overdue and Refunded stay in the export but add nothing to either total; refunds do not subtract from Paid.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Status verification examples"><table>
+      <thead><tr><th scope="col">Test row</th><th scope="col">Entered amount</th><th scope="col">Paid contribution</th><th scope="col">Pending contribution</th></tr></thead>
+      <tbody><tr><td>Paid</td><td>$100.00</td><td>$100.00</td><td>$0.00</td></tr><tr><td>Pending</td><td>$20.00</td><td>$0.00</td><td>$20.00</td></tr><tr><td>Partial</td><td>$30.00</td><td>$0.00</td><td>$30.00</td></tr><tr><td>Overdue</td><td>$40.00</td><td>$0.00</td><td>$0.00</td></tr><tr><td>Refunded</td><td>$50.00</td><td>$0.00</td><td>$0.00</td></tr></tbody>
+    </table></div>
+    <p><strong>Expected:</strong> Paid $100.00, Pending $50.00, Paid + Pending $150.00. All five rows remain in CSV and the generated history. Because overdue items and refunds are excluded from the summary, do not use it as net cash received, profit or the balance still owed.</p>
+    <h3>Match each row to supporting records</h3>
+    <p>Use the invoice or request to identify the obligation, and the bank or payment-processor record to check the actual transaction. Record a traceable reference, amount and status; keep the underlying documents separately. For a mismatch such as a processing fee, unresolved refund or duplicate reference, investigate it in the source system before presenting the summary as reconciled. This tool does not connect to those systems or verify transactions.</p>
+    <p><strong>Source scope:</strong> the US IRS explains why invoices, receipts and other supporting documents should be retained with business records. That supports keeping evidence alongside a summary; it does not approve this template, establish its status formulas, or certify compliance outside the US. <a href="https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep">IRS: What kind of records should I keep?</a> (source consulted September 26, 2026).</p>
+    <h3 id="data-boundary">Data and review boundaries</h3>
+    <p>The tool's own generation and export code processes entries in the page; it has no bank connection, account storage or automatic reconciliation. This page loads Google Analytics and may load other third-party resources. Local processing is not a guarantee of confidentiality: use fictional examples when testing and do not enter banking credentials, full card numbers or sensitive identifiers. See the <a href="/privacy.html">privacy policy</a>.</p>
+    <p>This page was revised with AI assistance. The checks cover software behavior, not independent accounting advice: the status example, partial-payment transition, sample reset and CSV rows were tested in Chrome at desktop and mobile widths on September 26, 2026. <a href="/assets/payment-history-verification.json">Read the test record</a>. No independent accountant review is claimed. Tests do not establish tax, lender or court acceptance.</p>
+    <p><strong>Corrections:</strong> contact <a href="mailto:contact@billingfixpro.com?subject=Payment%20history%20correction">contact@billingfixpro.com</a> with this page address, a fictional input and the expected versus actual result. Do not send private customer or bank records. <a href="/editorial-policy.html">Read the correction and review policy</a>.</p>
+  </section>
   <div class="quality-grid">
     <section class="quality-card">
       <h2>How to create a payment history</h2>
@@ -225,7 +243,7 @@ footer{background:var(--text);color:#94a3b8;padding:28px 20px}
   </div>
   <div class="seo-section">
     <h2>When to use this payment history template</h2>
-    <p>Use the template when a customer, vendor or internal finance team needs a transaction-level record rather than a single receipt. It is useful for account reconciliation, payment follow-up, client statements and documenting how an outstanding balance changed over time.</p>
+    <p>Use the template when a customer, vendor or internal finance team needs a manually prepared transaction summary rather than a single receipt. It can organize records for payment follow-up or comparison with source documents. It does not calculate a running outstanding balance or establish that a payment cleared.</p>
     <p>This is a record-building tool, not an accounting ledger. Compare the finished history with bank or payment-processor records before relying on it for bookkeeping, tax reporting or a dispute. Keep supporting receipts and invoices with the exported document.</p>
   </div>
   <div class="faq-section">
