@@ -26,7 +26,7 @@
       "operatingSystem": "Any",
       "browserRequirements": "Requires JavaScript",
       "description": "A browser-based payment history template with PDF, CSV and text export for dates, references, methods, amounts and statuses.",
-      "dateModified": "2026-08-09",
+      "dateModified": "2026-09-26",
       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
     },
     {
@@ -80,6 +80,7 @@ main{max-width:860px;margin:0 auto;padding:24px 20px 60px;width:100%;flex:1}
 .preview-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow);margin-bottom:24px;overflow:hidden}
 .preview-card h2{font-size:1rem;font-weight:700;margin-bottom:16px;color:var(--text)}
 #preview{max-width:100%;overflow-x:auto}
+#preview>div{min-width:680px}
 .download-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
 .btn-dl{padding:10px 22px;border-radius:var(--radius-sm);font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s;border:none}
 .btn-dl-pdf{background:#dc2626;color:#fff}
@@ -93,6 +94,7 @@ main{max-width:860px;margin:0 auto;padding:24px 20px 60px;width:100%;flex:1}
 .quality-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:24px}
 .quality-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
 .quality-card h2{font-size:1rem;margin-bottom:10px}.quality-card p,.quality-card li{font-size:14px;color:var(--text2);line-height:1.7}.quality-card ol,.quality-card ul{margin-left:20px}
+.worked-example{padding:24px 0;margin-bottom:24px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}.worked-example h2{font-size:20px;margin-bottom:12px}.worked-example p{font-size:14px;color:var(--text2);margin:12px 0}.worked-example .table-scroll{overflow-x:auto}.worked-example table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}.worked-example th,.worked-example td{text-align:left;padding:10px;border-bottom:1px solid var(--border)}.worked-example a{color:var(--primary-dark);text-decoration:underline}@media print{.worked-example{display:none!important}}
 .helper-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
 .btn-secondary{padding:10px 16px;background:#fff;color:var(--primary);border:1.5px solid var(--primary);border-radius:var(--radius-sm);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 .btn-secondary:hover{background:var(--primary-light)}
@@ -133,7 +135,7 @@ footer{background:var(--text);color:#94a3b8;padding:28px 20px}
   <div class="tool-hero">
     <h1>Free Payment History Template</h1>
     <p>Track paid, pending, partial, overdue and refunded transactions in one browser-based record. Add references and payment methods, review the totals, then download CSV, copy text or save a printable PDF.</p>
-    <div class="review-line"><span>Updated August 9, 2026</span><span>No signup required</span><a href="/editorial-policy.html">Editorial policy</a></div>
+    <div class="review-line"><span>Updated September 26, 2026</span><span>No signup required</span><a href="/editorial-policy.html">Editorial policy</a></div>
     <div class="output-strip"><div><strong>PDF</strong>Formatted client record</div><div><strong>CSV</strong>Spreadsheet-ready rows</div><div><strong>Text</strong>Email or case-note copy</div></div>
   </div>
 
@@ -168,7 +170,7 @@ footer{background:var(--text);color:#94a3b8;padding:28px 20px}
   <div style="margin-top:20px;text-align:right;font-size:14px;line-height:2">
     <div>Total Paid: <strong id="totalPaid" style="color:#059669">$0.00</strong></div>
     <div>Total Pending: <strong id="totalPending" style="color:#d97706">$0.00</strong></div>
-    <div style="font-size:16px;font-weight:800;color:var(--primary)">Grand Total: <strong id="totalAmt">$0.00</strong></div>
+    <div style="font-size:16px;font-weight:800;color:var(--primary)">Paid + Pending: <strong id="totalAmt">$0.00</strong></div>
   </div>
   <div class="field full" style="margin-top:16px"><label for="notes">Notes / Payment Terms</label><textarea id="notes" placeholder="All payments processed via ACH. Contact billing@example.com for questions."></textarea></div>
   <div class="helper-actions">
@@ -188,6 +190,20 @@ footer{background:var(--text);color:#94a3b8;padding:28px 20px}
   </div>
 </div>
 
+  <section class="worked-example" aria-labelledby="example-heading">
+    <h2 id="example-heading">Worked example: two payments and one pending item</h2>
+    <p>This fictional example is the same three-row record provided by Load Example. Compare the amounts before sending your own history.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Example payment amounts"><table>
+      <thead><tr><th scope="col">Record</th><th scope="col">Amount</th><th scope="col">Status</th><th scope="col">Included in</th></tr></thead>
+      <tbody><tr><td>Monthly service, first period</td><td>$850.00</td><td>Paid</td><td>Total Paid</td></tr><tr><td>Monthly service, second period</td><td>$850.00</td><td>Paid</td><td>Total Paid</td></tr><tr><td>Additional support</td><td>$225.00</td><td>Pending</td><td>Total Pending</td></tr></tbody>
+    </table></div>
+    <p><strong>Expected result:</strong> $1,700.00 paid + $225.00 pending = $1,925.00. The combined amount is not an outstanding balance. Overdue and refunded rows are listed separately in the history and excluded from this summary.</p>
+    <h2>Recording a partial payment without double counting</h2>
+    <p>For a $1,000 item with $400 received, enter $400 as Paid and the remaining $600 as Partial, using related references such as INV-100-paid and INV-100-remaining. The tool includes the full amount of a Partial row in Pending; it does not calculate how much has already been paid. When the remaining $600 arrives, change that row to Paid instead of adding the same payment twice.</p>
+    <h2>Check the export before sharing</h2>
+    <p>CSV contains the six transaction columns shown above the form, not account details or summary totals. The printable document contains the account, reporting period, notes and totals. Dates label the reporting period; they do not filter rows automatically. Remove out-of-period rows and verify references against your source records. Download your work before closing or refreshing this page.</p>
+    <p>For invoice due dates, unpaid balances and aging, use the <a href="/tools/invoice-tracker.html">Invoice Tracker</a>.</p>
+  </section>
   <div class="quality-grid">
     <section class="quality-card">
       <h2>How to create a payment history</h2>
@@ -396,6 +412,16 @@ function downloadCSV(){
 }
 
 function loadExample(){
+  var hasRecords=Array.from(document.querySelectorAll('#lineItems tr')).some(function(row){
+    return Array.from(row.querySelectorAll('input[type=text]')).some(function(input){return input.value.trim();}) || Number(row.querySelector('input[type=number]').value)!==0;
+  });
+  var hasAccount=['from','to','notes','invDate','periodStart','periodEnd'].some(function(id){return document.getElementById(id).value.trim();}) || !['','ACCT-001'].includes(document.getElementById('invNum').value);
+  if((hasRecords||hasAccount)&&!window.confirm('Replace the current form with fictional example records? Download any work you want to keep first.'))return;
+  document.getElementById('lineItems').replaceChildren();
+  addRow();addRow();addRow();
+  document.getElementById('output').style.display='none';
+  document.getElementById('preview').replaceChildren();
+  document.getElementById('preview-txt').textContent='';
   var today=new Date();
   var start=new Date(today.getFullYear(),today.getMonth()-2,1);
   var localDate=function(date){
@@ -410,13 +436,14 @@ function loadExample(){
   document.getElementById('notes').value='Example only. Verify each entry against the original receipt or processor record.';
   var rows=document.querySelectorAll('#lineItems tr');
   var samples=[
-    ['Monthly service - May','ACH-2405',850,'ACH','Paid'],
-    ['Monthly service - June','ACH-2406',850,'Bank Transfer','Paid'],
+    ['Monthly service, first period','DEMO-001',850,'ACH','Paid'],
+    ['Monthly service, second period','DEMO-002',850,'Bank Transfer','Paid'],
     ['Additional support','INV-1078',225,'Credit Card','Pending']
   ];
   rows.forEach(function(row,index){
     var inputs=row.querySelectorAll('input');var selects=row.querySelectorAll('select');var sample=samples[index];
     if(!sample)return;
+    inputs[0].value=localDate(index<2?new Date(today.getFullYear(),today.getMonth()-2+index,1):today);
     inputs[1].value=sample[0];inputs[2].value=sample[1];row.querySelector('input[type=number]').value=sample[2];
     selects[0].value=sample[3];selects[1].value=sample[4];
   });
@@ -494,13 +521,13 @@ function generateDoc(){
     +'<div style="min-width:260px;font-size:13px">'
     +'<div style="display:flex;justify-content:space-between;padding:6px 0;color:#475569"><span>Total Paid</span><strong style="color:#059669">$'+totalPaid.toFixed(2)+'</strong></div>'
     +'<div style="display:flex;justify-content:space-between;padding:6px 0;color:#475569"><span>Total Pending</span><strong style="color:#d97706">$'+totalPending.toFixed(2)+'</strong></div>'
-    +'<div style="display:flex;justify-content:space-between;padding:10px 0;margin-top:6px;border-top:2px solid #0891b2;font-size:15px;font-weight:800;color:#0891b2"><span>Grand Total</span><span>$'+grandTotal.toFixed(2)+'</span></div>'
+    +'<div style="display:flex;justify-content:space-between;padding:10px 0;margin-top:6px;border-top:2px solid #0891b2;font-size:15px;font-weight:800;color:#0891b2"><span>Paid + Pending</span><span>$'+grandTotal.toFixed(2)+'</span></div>'
     +'</div></div>'
     +(notes?'<div style="padding:14px 18px;background:#f0f9ff;border-left:3px solid #0891b2;border-radius:0 8px 8px 0;font-size:12px;color:#475569"><strong>Remarks:</strong> '+esc(notes)+'</div>':'')
     +'</div>';
 
   document.getElementById('preview').innerHTML=html;
-  document.getElementById('preview-txt').textContent='PAYMENT HISTORY\nAccount: '+acct+'  Holder: '+holder+'\nPeriod: '+periodStr+'\n'+rowsTxt+'\nTotal Paid: $'+totalPaid.toFixed(2)+'  Pending: $'+totalPending.toFixed(2)+'  Grand Total: $'+grandTotal.toFixed(2);
+  document.getElementById('preview-txt').textContent='PAYMENT HISTORY\nAccount: '+acct+'  Holder: '+holder+'\nPeriod: '+periodStr+'\n'+rowsTxt+'\nTotal Paid: $'+totalPaid.toFixed(2)+'  Pending: $'+totalPending.toFixed(2)+'  Paid + Pending: $'+grandTotal.toFixed(2);
   document.getElementById('output').style.display='block';
   document.getElementById('output').scrollIntoView({behavior:'smooth'});
   track('payment_history_generate');
