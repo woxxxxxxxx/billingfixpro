@@ -48,8 +48,8 @@ function generateInvoiceHTML(from_,to_,num_,date_,due_,linesHTML,sub,discAmt,tax
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<title>Free Invoice Generator - Free Online Tool | BillingFixPro</title>
-<meta name="description" content="Create a professional Invoice Generator with itemized billing, tax calculations, and payment terms. Free online tool for freelancers and small businesses - no signup needed.">
+<title>Free Invoice Generator: Create and Print an Invoice | BillingFixPro</title>
+<meta name="description" content="Create an itemized invoice with tax, discounts, and payment terms. Preview the total, then print the invoice or save it as a PDF from your browser. No sign-up required.">
 <link rel="canonical" href="https://billingfixpro.com/tools/invoice-generator.html">
 <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--primary:#0891b2;--primary-dark:#0e7490;--primary-light:#ecfeff;--primary-dim:rgba(8,145,178,.08);--bg:#f8fafc;--bg2:#fff;--text:#1e293b;--text2:#475569;--text3:#94a3b8;--border:#e2e8f0;--radius:12px;--radius-sm:8px;--shadow:0 1px 3px rgba(0,0,0,.08),0 1px 6px rgba(0,0,0,.04)}
@@ -164,8 +164,8 @@ window.invGen_describe = function () {
 };
 </script>
 <!-- DIFFERENTIATED-LOGIC-END -->
-<meta property="og:title" content="Free Invoice Generator - Free Online Tool | BillingFixPro">
-<meta property="og:description" content="Create a professional Invoice Generator with itemized billing, tax calculations, and payment terms. Free online tool for freelancers and small businesses - no signup needed.">
+<meta property="og:title" content="Free Invoice Generator: Create and Print an Invoice | BillingFixPro">
+<meta property="og:description" content="Create an itemized invoice with tax, discounts, and payment terms. Preview the total, then print the invoice or save it as a PDF from your browser. No sign-up required.">
 <meta property="og:url" content="https://billingfixpro.com/tools/invoice-generator.html">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -187,7 +187,7 @@ window.invGen_describe = function () {
 <main id="main-content">
   <div class="tool-hero">
     <h1>Free Invoice Generator</h1>
-    <p>Free online free invoice generator &mdash; no signup required. Generate and download professional documents instantly.</p>
+    <p>Add your line items and payment terms to preview the invoice total, including any tax or discount. Print the finished invoice or choose Save as PDF in your browser. No sign-up required.</p>
   </div>
 
 <div class="form-card">
@@ -367,6 +367,7 @@ function printDoc(){
     alert('Please click "Generate" first to create your document, then print.');
     return;
   }
+  if(o.dataset.hasPricedItem==='true' && typeof gtag==='function') gtag('event','invoice_print_requested');
   window.print();
 }
 function copyText(){
@@ -396,13 +397,14 @@ function generateDoc(){
     const vals=ids.map(i=>document.getElementById(i)?.value||'').filter(Boolean);
     return vals.join('  ');
   })();
-  let sub=0,linesHTML='',linesTxt='';
+  let sub=0,linesHTML='',linesTxt='',hasPricedItem=false;
   document.querySelectorAll('#lineItems tr').forEach(tr=>{
     const inputs=tr.querySelectorAll('input');if(inputs.length<3)return;
     const d=inputs[0].value||'Service';
     const q=parseFloat(inputs[1].value)||0;
     const r=parseFloat(inputs[2].value)||0;
     const tot=q*r;sub+=tot;
+    if(inputs[0].value.trim() && q>0 && r>0) hasPricedItem=true;
     linesHTML+=`<tr style="border-bottom:1px solid #f1f5f9"><td style="padding:10px 14px">${d}</td><td style="padding:10px 14px;text-align:right">${q}</td><td style="padding:10px 14px;text-align:right">$${r.toFixed(2)}</td><td style="padding:10px 14px;text-align:right;font-weight:600">$${tot.toFixed(2)}</td></tr>`;
     linesTxt+=`  ${d}  x${q}  $${r.toFixed(2)}  $${tot.toFixed(2)}
 `;
@@ -414,6 +416,8 @@ function generateDoc(){
   document.getElementById('preview').innerHTML=generateInvoiceHTML(from_,to_,num_,date_,due_,linesHTML,sub,discAmt,taxAmt,total,notes,taxRate,extra);
   document.getElementById('preview-txt').textContent=linesTxt;
   document.getElementById('output').style.display='block';
+  document.getElementById('output').dataset.hasPricedItem=String(hasPricedItem);
+  if(hasPricedItem && typeof gtag==='function') gtag('event','invoice_preview_ready');
   document.getElementById('output').scrollIntoView({behavior:'smooth'});
 }
 </script>
